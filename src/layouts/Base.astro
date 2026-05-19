@@ -40,6 +40,22 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   {ogImage && <meta property="og:image" content={new URL(ogImage, Astro.site).href} />}
   <meta name="twitter:card" content="summary_large_image" />
 
+  <script type="application/ld+json" is:inline set:html={JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Green Hollows Farm",
+    "url": "https://greenhollowsfarm.com",
+    "logo": "https://greenhollowsfarm.com/logo/logo.svg",
+    "email": "erin@greenhollowsfarm.com",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Blacksburg",
+      "addressRegion": "VA",
+      "addressCountry": "US"
+    },
+    "description": "Small-batch handmade soap from Blacksburg, Virginia."
+  })} />
+
   <slot name="head" />
 </head>
 <body>
