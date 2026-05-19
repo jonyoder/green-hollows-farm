@@ -1,0 +1,128 @@
+---
+import { getCollection, render } from 'astro:content';
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import BuyButton from '../../components/BuyButton.astro';
+
+export async function getStaticPaths() {
+  const soaps = await getCollection('soaps');
+  return soaps.map((soap) => ({
+    params: { slug: soap.id },
+    props: { soap },
+  }));
+}
+
+const { soap } = Astro.props;
+const { Content } = await render(soap);
+const { name, price, currency, inStock, batch, scentNotes, ingredients, description, story, photos, stripePaymentLink } = soap.data;
+const hero = photos[0];
+const extraPhotos = photos.slice(1);
+---
+
+<Base title={name} description={description}>
+  <article class="container product-detail section">
+    <div class="product-grid">
+      <div class="product-photos">
+        <Image src={hero} alt={`${name} soap — hero photo`} width={800} height={800} class="hero-photo" />
+        {extraPhotos.length > 0 && (
+          <div class="extra-photos">
+            {extraPhotos.map((photo, i) => (
+              <Image src={photo} alt={`${name} — view ${i + 2}`} width={400} height={400} class="extra-photo" />
+            ))}
+          </div>
+        )}
+      </div>
+
+      <div class="product-info">
+        {batch && <p class="eyebrow">{batch}</p>}
+        <h1>{name}</h1>
+        <p class="lead">{description}</p>
+        <p class="price">${price} {currency}</p>
+
+        <div class="buy-row">
+          <BuyButton href={stripePaymentLink} inStock={inStock} />
+          {!inStock && <p class="restock-note">Restock TBD — email Erin if you'd like to be notified.</p>}
+        </div>
+
+        {scentNotes.length > 0 && (
+          <div class="meta-block">
+            <p class="eyebrow">Scent notes</p>
+            <p>{scentNotes.join(' · ')}</p>
+          </div>
+        )}
+
+        <div class="meta-block">
+          <p class="eyebrow">Ingredients</p>
+          <p>{ingredients}</p>
+        </div>
+
+        {story && (
+          <div class="story-block">
+            <p class="eyebrow">About this batch</p>
+            <Content />
+          </div>
+        )}
+      </div>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .product-detail { padding-block: clamp(2rem, 5vw, 4rem); }
+  .product-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(1.5rem, 5vw, 4rem);
+    align-items: start;
+  }
+  .hero-photo {
+    width: 100%; height: auto;
+    border-radius: 8px;
+    border: 1px solid var(--color-tan);
+  }
+  .extra-photos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+  }
+  .extra-photo {
+    width: 100%; aspect-ratio: 1; object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--color-tan);
+  }
+  .lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--color-secondary);
+    margin-block: 0.75rem 1.5rem;
+  }
+  .price {
+    font-family: var(--font-display);
+    font-size: 1.6rem;
+    color: var(--color-forest);
+    margin-bottom: 1.5rem;
+  }
+  .buy-row {
+    margin-bottom: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    align-items: flex-start;
+  }
+  .restock-note {
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--color-brown);
+    font-size: 0.95rem;
+  }
+  .meta-block, .story-block {
+    border-top: 1px solid var(--color-tan);
+    padding-top: 1.25rem;
+    margin-top: 1.25rem;
+  }
+  @media (max-width: 720px) {
+    .product-grid { grid-template-columns: 1fr; }
+  }
+</style>

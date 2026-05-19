@@ -1,0 +1,90 @@
+---
+import Logo from './Logo.astro';
+
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
+
+const links = [
+  { href: '/shop', label: 'Shop' },
+  { href: '/story', label: 'Story' },
+  { href: '/find-us', label: 'Find Us' },
+  { href: '/contact', label: 'Contact' },
+];
+---
+
+<header class="site-header">
+  <div class="container header-grid">
+    <a href="/" class="brand" aria-label="Green Hollows Farm — home">
+      <Logo variant="cream" size={56} />
+      <span class="brand-text">Green Hollows<br /><em>Farm</em></span>
+    </a>
+    <nav aria-label="Primary">
+      <ul>
+        {links.map(link => (
+          <li>
+            <a
+              href={link.href}
+              class={pathname === link.href ? 'is-current' : ''}
+              aria-current={pathname === link.href ? 'page' : undefined}
+            >{link.label}</a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    padding-block: 1.25rem;
+    border-bottom: 1px solid var(--color-tan);
+  }
+  .header-grid {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    text-decoration: none;
+    color: var(--color-forest);
+  }
+  .brand-text {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.05;
+    font-weight: 500;
+  }
+  .brand-text em {
+    font-style: italic;
+    color: var(--color-brown);
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    gap: 1.75rem;
+  }
+  nav a {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--color-secondary);
+    padding-block: 0.25rem;
+    border-bottom: 1px solid transparent;
+  }
+  nav a:hover { color: var(--color-forest); }
+  nav a.is-current {
+    color: var(--color-forest);
+    border-bottom-color: var(--color-forest);
+  }
+  @media (max-width: 560px) {
+    .header-grid { justify-content: center; }
+    nav ul { gap: 1rem; }
+    nav a { font-size: 0.78rem; letter-spacing: 0.1em; }
+  }
+</style>

@@ -1,0 +1,33 @@
+---
+interface Props {
+  variant?: 'cream' | 'white' | 'brand-green' | 'charcoal' | 'pure-black';
+  size?: number | string;
+  alt?: string;
+}
+
+const {
+  variant = 'cream',
+  size = 200,
+  alt = 'Green Hollows Farm logo',
+} = Astro.props;
+
+const fileMap = {
+  'cream': '/logo/logo.svg',
+  'white': '/logo/logo-on-white.svg',
+  'brand-green': '/logo/logo-on-brand-green.svg',
+  'charcoal': '/logo/logo-on-charcoal.svg',
+  'pure-black': '/logo/logo-on-pure-black.svg',
+};
+
+const src = fileMap[variant];
+const sizeAttr = typeof size === 'number' ? `${size}px` : size;
+---
+
+<img
+  src={src}
+  alt={alt}
+  width={sizeAttr}
+  height={sizeAttr}
+  loading="eager"
+  style={`width:${sizeAttr};height:${sizeAttr};display:block;`}
+/>
