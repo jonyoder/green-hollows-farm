@@ -1,0 +1,33 @@
+# Brainstorming session artifacts — never commit
+.superpowers/
+
+# Planning docs (specs, plans) — kept local, not in public repo
+docs/superpowers/
+
+# OS / editor cruft
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.idea/
+.vscode/
+
+# Build output (Astro)
+dist/
+.astro/
+
+# Dependencies
+node_modules/
+.pnp/
+.pnp.js
+
+# Logs
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
