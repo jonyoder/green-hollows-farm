@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Find Us" description="Where to find Green Hollows Farm soap in person — the Christmas tree farm, Berg Box, and local events.">
+  <article class="container section find-us">
+    <p class="eyebrow">Find us</p>
+    <h1>In person</h1>
+    <p class="tagline">Most of our soap ships from here, but a few places carry it in person.</p>
+
+    <div class="locations">
+      <section class="location">
+        <p class="eyebrow">November &ndash; December</p>
+        <h2>Smith Family Christmas Tree Farm</h2>
+        <p>Stop in for a Christmas tree and pick up a few holiday-batch soaps. We're there both months, weekends primarily.</p>
+        <p>Blacksburg, Virginia.</p>
+      </section>
+
+      <section class="location">
+        <p class="eyebrow">Year-round</p>
+        <h2>Berg Box</h2>
+        <p>Curated gift boxes celebrating the Virginia Tech / Blacksburg community. Our soap is a regular feature in many of their seasonal boxes.</p>
+        <p><a href="https://bergbox.com" rel="noopener" target="_blank">bergbox.com &rarr;</a></p>
+      </section>
+
+      <section class="location wholesale">
+        <p class="eyebrow">For shops &amp; gift makers</p>
+        <h2>Carry our soap</h2>
+        <p>If you run a curated gift box, a boutique, a B&amp;B, or a local shop and want to stock our soap, get in touch. We do small wholesale orders.</p>
+        <p><a href="/contact">Reach out &rarr;</a></p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .find-us { max-width: 900px; }
+  .locations {
+    display: grid;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+  .location {
+    padding: 2rem;
+    background: var(--color-ivory);
+    border: 1px solid var(--color-tan);
+    border-radius: 8px;
+  }
+  .location h2 {
+    margin-block: 0.25rem 1rem;
+  }
+  .location p { margin-bottom: 0.75rem; }
+  .location.wholesale {
+    background: rgba(212, 184, 150, 0.18);
+    border-style: dashed;
+  }
+</style>

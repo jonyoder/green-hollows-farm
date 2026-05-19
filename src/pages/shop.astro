@@ -1,0 +1,45 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import SoapCard from '../components/SoapCard.astro';
+
+const soaps = (await getCollection('soaps'))
+  .sort((a, b) => {
+    if (a.data.inStock !== b.data.inStock) return a.data.inStock ? -1 : 1;
+    if (a.data.order !== b.data.order) return a.data.order - b.data.order;
+    return a.data.name.localeCompare(b.data.name);
+  });
+---
+
+<Base title="Shop" description="All our current soaps — small batches, made on the farm.">
+  <section class="container section">
+    <p class="eyebrow">All soaps</p>
+    <h1>Shop</h1>
+    <p class="tagline">Each batch is small. When a soap is sold out, it'll be back next season.</p>
+
+    {soaps.length === 0 ? (
+      <p class="empty">New batch coming soon — check back in a few weeks.</p>
+    ) : (
+      <div class="soap-grid">
+        {soaps.map(soap => <SoapCard soap={soap} />)}
+      </div>
+    )}
+  </section>
+</Base>
+
+<style>
+  .soap-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .empty {
+    margin-top: 2rem;
+    font-family: var(--font-display);
+    font-style: italic;
+    color: var(--color-secondary);
+    font-size: 1.2rem;
+  }
+  h1 { margin-block: 0.5rem 1rem; }
+</style>

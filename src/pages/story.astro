@@ -1,0 +1,41 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Story" description="The story of Green Hollows Farm — how Erin started making soap, and what's in every bar.">
+  <article class="container section story-page">
+    <p class="eyebrow">Our story</p>
+    <h1>I love making soap.</h1>
+    <p class="lead">Soaping was on the year's "bucket list" several years ago, and the instantaneous reward I felt after making that first batch was addictive.</p>
+
+    <div class="prose">
+      <p>I've been making soap for friends and family since, and now you, as my customer. It is wonderful to choose my own ingredients and to know that I'm cleaning my body without unnecessary harmful substances. I am so excited to share my product with you and hope you find it as exhilarating and satisfying as I do.</p>
+
+      <h2>Where it comes from</h2>
+      <p>Green Hollows Farm is in Blacksburg, Virginia, tucked into the Appalachian hills. Most of what I make is seasonal — the ingredients available change with the year, and so do the batches. Cranberry and pomegranate in winter. Sage and lemongrass in spring. Spruce and fig around the holidays.</p>
+
+      <h2>How it's made</h2>
+      <p>Every batch is hand-poured in small lots. I choose the ingredients myself — saponified oils, natural fragrances, the occasional botanical addition. I don't use parabens, sulfates, synthetic dyes, or detergents. When a soap is sold out, it stays sold out until I make another batch.</p>
+
+      <h2>Where to find it</h2>
+      <p>Most of the year, our soaps are sold here. In November and December, you can find them in person at <strong>Smith Family Christmas Tree Farm</strong> in Blacksburg, and year-round in <strong>Berg Box</strong> curated gift boxes celebrating the Virginia Tech community. <a href="/find-us">See all locations &rarr;</a></p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .story-page { max-width: 720px; }
+  .lead {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 1.4rem;
+    color: var(--color-secondary);
+    margin-block: 1rem 2.5rem;
+    max-width: none;
+  }
+  .prose p { margin-block: 1.25rem; }
+  .prose h2 {
+    margin-top: 2.5rem;
+    margin-bottom: 0.75rem;
+  }
+</style>

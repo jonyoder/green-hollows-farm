@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Contact" description="Get in touch with Green Hollows Farm — orders, wholesale, and custom requests.">
+  <article class="container section contact-page">
+    <p class="eyebrow">Contact</p>
+    <h1>Say hello.</h1>
+    <p class="tagline">All inquiries go to one email — Erin reads them all.</p>
+
+    <div class="contact-grid">
+      <section>
+        <p class="eyebrow">Email</p>
+        <p class="email-link"><a href="mailto:erin@greenhollowsfarm.com">erin@greenhollowsfarm.com</a></p>
+      </section>
+
+      <section>
+        <p class="eyebrow">Custom orders</p>
+        <p>Wedding favors, party favors, gift baskets, or scent requests — happy to talk. Mention what you have in mind and a rough date.</p>
+      </section>
+
+      <section>
+        <p class="eyebrow">Wholesale</p>
+        <p>Boutiques, gift-box makers, B&amp;Bs, and craft fairs welcome. Quantity, format, and timing — I'll send a price sheet.</p>
+      </section>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .contact-page { max-width: 720px; }
+  .contact-grid {
+    display: grid;
+    gap: 2rem;
+    margin-top: 2.5rem;
+  }
+  .email-link {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    margin-top: 0.25rem;
+  }
+</style>
