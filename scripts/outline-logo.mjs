@@ -1,9 +1,13 @@
 // Outlines the seal's arc text so the shipped SVG needs no font.
-// Source art and Luminari are local-only; run on a Mac:  node scripts/outline-logo.mjs
+// Source art and Luminari are local-only; run on a Mac:  node scripts/outline-logo.mjs <logo-source-dir>
 import { readFileSync, writeFileSync, mkdirSync, copyFileSync } from 'node:fs';
 import opentype from 'opentype.js';
 
-const SRC = process.env.GHF_LOGO_DIR ?? '/Users/jonyoder/Dev/green-hollows-farm/docs/superpowers/design/2026-10-31/logo';
+const SRC = process.argv[2];
+if (!SRC) {
+  console.error('Usage: node scripts/outline-logo.mjs <logo-source-dir>  (directory containing logo-full.svg)');
+  process.exit(1);
+}
 const FONT = '/System/Library/Fonts/Supplemental/Luminari.ttf';
 const OUT = new URL('../src/assets/logo/', import.meta.url).pathname;
 

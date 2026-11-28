@@ -16,7 +16,7 @@ npx wrangler secret put ORDER_EMAIL_TO
 
 `TURNSTILE_SECRET` is required before a production deploy: the special-order form only checks Turnstile when it is set, so leaving it out disables spam protection. Deploy it together with `turnstileSiteKey` in `src/data/site.json`: once the secret is set the Worker rejects any request without a valid token, and the form only sends a token when the site key is set, so setting only the secret blocks every special-order request.
 
-Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`) live in `wrangler.toml`.
+Plain variables (`SITE_ORIGIN`, `ORDER_EMAIL_FROM`) live in `wrangler.toml`.
 
 ## Commands
 
@@ -24,11 +24,25 @@ Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`) live i
 - Bundle check: `cd worker && npx wrangler deploy --dry-run`
 - Deploy: `cd worker && npx wrangler deploy`
 
+## Production launch
+
+In order:
+
+1. Merge `redesign` to `main` and wait for the GitHub Pages deploy.
+2. Confirm `https://greenhollowsfarm.com/catalog.json` is served (only possible once DNS points at GitHub Pages). The Worker fetches the catalog from `SITE_ORIGIN` on every checkout, so checkout cannot work until this returns 200.
+3. `cd worker && npx wrangler deploy` (production; this creates `checkout.greenhollowsfarm.com`).
+4. Secrets (`npx wrangler secret put <NAME>`):
+   - `STRIPE_SECRET_KEY`: the live key. Stripe Tax must be enabled in live mode with the Virginia registration.
+   - `ORDER_EMAIL_TO`: a verified Email Routing destination.
+   - `TURNSTILE_SECRET`: set together with `turnstileSiteKey` in `src/data/site.json` (see above).
+5. Create the live webhook at `https://checkout.greenhollowsfarm.com/stripe-webhook` for `checkout.session.completed`, and pipe its signing secret into `STRIPE_WEBHOOK_SECRET`.
+6. Make one live 1-bar pickup purchase, confirm the order email arrives, then refund it in Stripe.
+
 ## Staging
 
 - Site: https://ghf-staging.pages.dev (Pages project `ghf-staging`, branch `staging`; built with `workerUrl` pointed at the staging Worker, not committed).
-- Worker: https://ghf-checkout-staging.jonyoder.workers.dev (`npx wrangler deploy --env staging`; no custom domain).
-- Stripe sandbox webhook: `<worker>/stripe-webhook`, `checkout.session.completed`.
+- Worker: the staging workers.dev URL that `npx wrangler deploy --env staging` prints (no custom domain).
+- Stripe sandbox webhook: `<staging worker>/stripe-webhook`, `checkout.session.completed`.
 
 ## Verified (sandbox), 2026-11-28
 

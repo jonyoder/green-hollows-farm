@@ -39,7 +39,7 @@ async function handleCheckout(request: Request, env: Env): Promise<Response> {
         name: 'Pickup',
         shipping: {
           name: 'Pickup',
-          address: { postal_code: env.PICKUP_POSTAL_CODE, state: 'VA', country: 'US' },
+          address: { postal_code: site.pickupPostalCode, state: 'VA', country: 'US' },
         },
       });
       params.customer = customer.id;

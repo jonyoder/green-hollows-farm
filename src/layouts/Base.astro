@@ -8,12 +8,14 @@ interface Props {
   title: string;
   description?: string;
   ogImage?: string;
+  noindex?: boolean;
 }
 
 const {
   title,
   description = 'Small-batch handmade soap from Eggleston, Virginia, near Blacksburg.',
   ogImage = '/og.jpg',
+  noindex = false,
 } = Astro.props;
 
 const siteName = 'Green Hollows Farm';
@@ -27,6 +29,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site).href;
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="description" content={description} />
+  {noindex && <meta name="robots" content="noindex" />}
   <title>{fullTitle}</title>
   <link rel="canonical" href={canonical} />
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />

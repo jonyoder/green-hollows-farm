@@ -19,7 +19,6 @@ const ORIGIN = 'https://greenhollowsfarm.com';
 const env = {
   SITE_ORIGIN: ORIGIN,
   STRIPE_SECRET_KEY: 'sk_test_x',
-  PICKUP_POSTAL_CODE: '24086',
   ORDER_EMAIL_TO: 'erin@x.com',
   TURNSTILE_SECRET: '',
 } as never;

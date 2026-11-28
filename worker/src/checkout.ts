@@ -10,7 +10,6 @@ export type Env = {
   SITE_ORIGIN: string;
   ORDER_EMAIL_TO: string;
   ORDER_EMAIL_FROM: string;
-  PICKUP_POSTAL_CODE: string;
   SEND_EMAIL: SendEmail;
 };
 
