@@ -4,7 +4,10 @@ import { glob } from 'astro/loaders';
 // Exported so tests can parse against it. `image` is Astro's image() helper.
 export const soapSchemaShape = (image: () => z.ZodTypeAny) => ({
   name: z.string(),
-  price: z.number().positive(),
+  price: z.number().positive().refine(
+    (p) => Math.abs(Math.round(p * 100) - p * 100) < 1e-9,
+    { message: 'price must be dollars and cents, e.g. 9 or 9.50' },
+  ),
   currency: z.string().default('USD'),
   status: z.enum(['available', 'sold-out', 'hidden']).default('available'),
   batch: z.string().optional(),

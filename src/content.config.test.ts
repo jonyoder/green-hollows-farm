@@ -18,6 +18,13 @@ describe('soap schema', () => {
     expect(r.success).toBe(false);
     if (!r.success) expect(JSON.stringify(r.error.issues)).toContain('price');
   });
+  it('requires cent-precise prices', () => {
+    const bad = schema.safeParse({ ...valid, price: 9.999 });
+    expect(bad.success).toBe(false);
+    if (!bad.success) expect(JSON.stringify(bad.error.issues)).toContain('price must be dollars and cents');
+    expect(schema.safeParse({ ...valid, price: 9.5 }).success).toBe(true);
+    expect(schema.safeParse({ ...valid, price: 9.99 }).success).toBe(true);
+  });
   it('rejects an unknown status', () => {
     expect(schema.safeParse({ ...valid, status: 'gone' }).success).toBe(false);
   });

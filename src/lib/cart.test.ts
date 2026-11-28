@@ -18,25 +18,57 @@ const empty: Cart = { lines: [], fulfillment: 'ship' };
 
 describe('loadCart', () => {
   it('returns empty for corrupt JSON', () => {
-    expect(loadCart({ getItem: () => '{not json' })).toEqual(empty);
+    expect(loadCart({ getItem: () => '{not json' }, 6)).toEqual(empty);
   });
   it('returns empty when getItem throws', () => {
-    expect(loadCart({ getItem: () => { throw new Error('denied'); } })).toEqual(empty);
+    expect(loadCart({ getItem: () => { throw new Error('denied'); } }, 6)).toEqual(empty);
   });
   it('returns empty for null storage, missing key, or bad shape', () => {
-    expect(loadCart(null)).toEqual(empty);
-    expect(loadCart({ getItem: () => null })).toEqual(empty);
-    expect(loadCart({ getItem: () => JSON.stringify({ lines: 'x' }) })).toEqual(empty);
+    expect(loadCart(null, 6)).toEqual(empty);
+    expect(loadCart({ getItem: () => null }, 6)).toEqual(empty);
+    expect(loadCart({ getItem: () => JSON.stringify({ lines: 'x' }) }, 6)).toEqual(empty);
   });
   it('round-trips a saved cart', () => {
     let stored: string | null = null;
     const cart: Cart = { lines: [{ slug: 'a', qty: 2 }], fulfillment: 'pickup' };
     saveCart({ setItem: (_k: string, v: string) => { stored = v; } } as any, cart);
-    expect(loadCart({ getItem: () => stored })).toEqual(cart);
+    expect(loadCart({ getItem: () => stored }, 6)).toEqual(cart);
   });
   it('saveCart swallows errors', () => {
     expect(() => saveCart({ setItem: () => { throw new Error('full'); } } as any, empty)).not.toThrow();
     expect(() => saveCart(null, empty)).not.toThrow();
+  });
+});
+
+describe('loadCart clamping', () => {
+  const load = (lines: unknown) => loadCart({ getItem: () => JSON.stringify({ lines, fulfillment: 'ship' }) }, 6);
+  it('merges duplicate slugs and clamps to max', () => {
+    expect(load([{ slug: 'a', qty: 50 }, { slug: 'a', qty: 2 }]).lines).toEqual([{ slug: 'a', qty: 6 }]);
+  });
+  it('clamps absurd quantities', () => {
+    expect(load([{ slug: 'a', qty: 1e9 }]).lines).toEqual([{ slug: 'a', qty: 6 }]);
+  });
+});
+
+describe('non-finite qty', () => {
+  it('setQty treats NaN and Infinity as zero', () => {
+    const c = addToCart(empty, 'a', 2, 6);
+    expect(setQty(c, 'a', NaN, 6).lines).toEqual([]);
+    expect(setQty(c, 'a', Infinity, 6).lines).toEqual([]);
+  });
+  it('addToCart ignores non-finite qty', () => {
+    const c = addToCart(empty, 'a', 2, 6);
+    expect(addToCart(c, 'a', NaN, 6)).toEqual(c);
+    expect(addToCart(c, 'a', Infinity, 6)).toEqual(c);
+  });
+});
+
+describe('cartTotals defensive clamp', () => {
+  it('clamps duplicate and oversized lines', () => {
+    const cart: Cart = { lines: [{ slug: 'a', qty: 50 }, { slug: 'a', qty: 2 }], fulfillment: 'pickup' };
+    const t = cartTotals(cart, catalog, boxes, 6);
+    expect(t.bars).toBe(6);
+    expect(t.atLimit).toEqual(['a']);
   });
 });
 

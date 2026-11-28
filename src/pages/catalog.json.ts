@@ -3,7 +3,7 @@ import { getCollection } from 'astro:content';
 export async function GET() {
   const entries = await getCollection('soaps');
   const soaps = entries
-    .slice()
+    .filter((s) => s.data.status !== 'hidden')
     .sort((a, b) => a.data.order - b.data.order)
     .map((s) => ({
       slug: s.id,
