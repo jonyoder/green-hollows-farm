@@ -52,7 +52,7 @@ function init(root: HTMLElement) {
     if (dataPromise) return dataPromise;
     dataPromise = (async () => {
       try {
-        const [c, s] = await Promise.all([fetch('/catalog.json'), fetch('/shipping.json')]);
+        const [c, s] = await Promise.all([fetch('/catalog.json', { cache: 'no-cache' }), fetch('/shipping.json', { cache: 'no-cache' })]);
         if (!c.ok || !s.ok) throw new Error('data');
         const cj = await c.json();
         const sj = (await s.json()) as ShippingJson;
@@ -96,7 +96,8 @@ function init(root: HTMLElement) {
   function lineEl(l: { slug: string; qty: number; soap?: CatalogSoap; available: boolean }) {
     const row = el('div', 'ghf-line' + (l.available ? '' : ' ghf-line--gone'));
     const left = el('div');
-    left.append(el('div', 'ghf-line__name', l.soap?.name ?? l.slug));
+    left.append(el('div', 'ghf-line__name', l.soap?.name ?? "A soap that's no longer available"));
+    if (l.available && l.soap?.scent) left.append(el('div', 'ghf-line__scent', l.soap.scent));
     const controls = el('div', 'ghf-line__controls');
     if (l.available && l.soap) {
       const qty = el('div', 'ghf-qty ghf-qty--sm');
@@ -117,17 +118,22 @@ function init(root: HTMLElement) {
       qty.append(minus, out, plus);
       controls.append(qty);
     } else {
-      left.append(el('div', 'ghf-line__scent', 'No longer available'));
+      if (l.soap) left.append(el('div', 'ghf-line__scent', 'No longer available'));
     }
     const rm = el('button', 'ghf-btn ghf-btn--text', 'Remove');
     rm.type = 'button'; rm.dataset.lineRemove = l.slug;
-    rm.setAttribute('aria-label', `Remove ${l.soap?.name ?? l.slug}`);
+    rm.setAttribute('aria-label', `Remove ${l.soap?.name ?? 'unavailable soap'}`);
     controls.append(rm);
     left.append(controls);
     const right = el('div');
     if (l.available && l.soap) {
       const cents = Math.round(l.soap.price * 100);
       right.append(el('div', 'ghf-line__total', money(cents * l.qty)), el('div', 'ghf-line__each', `${money(cents)} each`));
+    }
+    if (l.available && l.soap?.thumb) {
+      const img = el('img', 'ghf-line__photo');
+      img.alt = ''; img.src = l.soap.thumb; img.width = 64; img.height = 80;
+      row.append(img);
     }
     row.append(left, right);
     return row;
@@ -199,11 +205,23 @@ function init(root: HTMLElement) {
     return box;
   }
 
-  function commit(next: Cart) {
+  function commit(next: Cart, pressed?: { slug: string; kind: 'step-1' | 'step1' | 'remove' }) {
     cart = next;
     saveCart(storage, cart);
     clearTrouble();
     render();
+    if (pressed) restoreFocus(pressed);
+  }
+
+  // render() replaces the pressed button; put focus back on the same control or the nearest one.
+  function restoreFocus(p: { slug: string; kind: 'step-1' | 'step1' | 'remove' }) {
+    const slug = CSS.escape(p.slug);
+    const sel = p.kind === 'remove' ? `[data-line-remove="${slug}"]`
+      : `[data-line-step="${p.kind === 'step1' ? '1' : '-1'}"][data-slug="${slug}"]`;
+    const target = [sel, `[data-line-remove="${slug}"]`]
+      .map((s) => panel.querySelector<HTMLButtonElement>(s))
+      .find((n) => n && !n.disabled);
+    (target ?? panel.querySelector<HTMLElement>('[data-cart-items] button, [data-cart-close]') ?? panel).focus();
   }
 
   // Drawer open / close, focus in and back, Escape, Tab trap.
@@ -236,6 +254,7 @@ function init(root: HTMLElement) {
       if (!f.length) { e.preventDefault(); panel.focus(); return; }
       const first = f[0], last = f[f.length - 1];
       const active = document.activeElement;
+      if (!panel.contains(active)) { e.preventDefault(); (e.shiftKey ? last : first).focus(); return; }
       if (e.shiftKey && (active === first || active === panel)) { e.preventDefault(); last.focus(); }
       else if (!e.shiftKey && active === last) { e.preventDefault(); first.focus(); }
     }
@@ -313,12 +332,12 @@ function init(root: HTMLElement) {
       const cur = cart.lines.find((l) => l.slug === slug)?.qty ?? 0;
       const delta = Number(lineStep.dataset.lineStep);
       if (delta > 0 && cur >= max) return;
-      commit(setQty(cart, slug, cur + delta, max));
+      commit(setQty(cart, slug, cur + delta, max), { slug, kind: delta > 0 ? 'step1' : 'step-1' });
       return;
     }
 
     const rm = t.closest<HTMLElement>('[data-line-remove]');
-    if (rm?.dataset.lineRemove) { commit(removeLine(cart, rm.dataset.lineRemove)); return; }
+    if (rm?.dataset.lineRemove) { commit(removeLine(cart, rm.dataset.lineRemove), { slug: rm.dataset.lineRemove, kind: 'remove' }); return; }
 
     if (t.closest('[data-cart-checkout]')) { void checkout(); }
   });
@@ -354,7 +373,7 @@ function init(root: HTMLElement) {
       });
       if (!res.ok) throw new Error(`status ${res.status}`);
       const data = await res.json();
-      if (!data || typeof data.url !== 'string') throw new Error('no url');
+      if (!data || typeof data.url !== 'string' || new URL(data.url).protocol !== 'https:') throw new Error('no url');
       location.assign(data.url);
       return; // leave the button busy while the browser navigates
     } catch {

@@ -10,6 +10,8 @@ export type CatalogSoap = {
   price: number;
   currency: string;
   status: 'available' | 'sold-out' | 'hidden';
+  thumb?: string;
+  scent?: string;
 };
 
 export const CART_KEY = 'ghf-cart-v1';

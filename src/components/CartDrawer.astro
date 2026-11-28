@@ -12,7 +12,7 @@ import site from '../data/site.json';
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
       </button>
     </div>
-    <div class="ghf-drawer__items" data-cart-items aria-live="polite"></div>
+    <div class="ghf-drawer__items" data-cart-items></div>
     <div class="ghf-drawer__foot" data-cart-foot hidden>
       <fieldset class="ghf-cart__fulfil">
         <legend class="ghf-cart__legend">How do you want it?</legend>
@@ -32,7 +32,7 @@ import site from '../data/site.json';
 </div>
 
 <style is:global>
-  .ghf-line { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4); align-items: start; padding: var(--space-4) 0; border-bottom: 1px solid var(--rule); }
+  .ghf-line { display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; gap: var(--space-4); align-items: start; padding: var(--space-4) 0; border-bottom: 1px solid var(--rule); }
   .ghf-line__photo { width: 64px; height: 80px; object-fit: cover; background: var(--cream-deep); }
   .ghf-line__name { font-family: var(--font-display); font-weight: 600; font-size: 17px; line-height: 1.25; }
   .ghf-line__scent { font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
@@ -68,6 +68,7 @@ import site from '../data/site.json';
   .ghf-cart__limit { font-size: 15px; text-align: center; }
   .ghf-cart__keep { align-self: center; }
   .ghf-drawer__empty .ghf-btn { margin-top: var(--space-4); }
+  .ghf-line:not(:has(img)) { grid-template-columns: minmax(0, 1fr) auto; }
   .ghf-line--gone .ghf-line__name { color: var(--ink-soft); text-decoration: line-through; text-decoration-thickness: 1px; }
   .ghf-line--gone .ghf-line__scent { color: var(--cranberry); text-decoration: none; }
   @media (max-width: 720px) {
