@@ -1,0 +1,37 @@
+/* Design tokens, from design-src/tokens.json (sage and spearmint dropped: no seasonal accents). */
+:root {
+  --cream: #f4ebdd;
+  --cream-deep: #eadfcc;
+  --kraft: #c9a87c;
+  --kraft-deep: #b8956a;
+  --ink: #1f1a17;
+  --ink-soft: #5b524b;
+  --rule: #d8cbb6;
+  --forest: #2f4a3a;
+  --forest-deep: #243a2d;
+  --cranberry: #8a2f3b;
+  --scrim: #1f1a17b3;
+
+  --font-display: "Fraunces Variable", "Fraunces", "Iowan Old Style", Georgia, serif;
+  --font-body: "Source Serif 4 Variable", "Source Serif 4", "Iowan Old Style", Georgia, serif;
+  --font-ui: "Inter Variable", "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+  --container: 1200px;
+
+  --radius-0: 0px;
+  --radius-sm: 2px;
+  --radius-pill: 999px;
+
+  --shadow-drawer: -24px 0 48px #1f1a1733;
+  --line: 1.5px;
+  --hairline: 1px;
+}

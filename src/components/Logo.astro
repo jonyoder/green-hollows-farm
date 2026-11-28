@@ -1,33 +1,31 @@
 ---
+import full from '../assets/logo/logo-full.svg?raw';
+import mark from '../assets/logo/logo-mark.svg?raw';
+
 interface Props {
-  variant?: 'cream' | 'white' | 'brand-green' | 'charcoal' | 'pure-black';
-  size?: number | string;
-  alt?: string;
+  variant?: 'full' | 'mark';
+  size?: number;
+  tone?: 'ink' | 'cream';
+  label?: string;
 }
 
-const {
-  variant = 'cream',
-  size = 200,
-  alt = 'Green Hollows Farm logo',
-} = Astro.props;
-
-const fileMap = {
-  'cream': '/logo/logo.svg',
-  'white': '/logo/logo-on-white.svg',
-  'brand-green': '/logo/logo-on-brand-green.svg',
-  'charcoal': '/logo/logo-on-charcoal.svg',
-  'pure-black': '/logo/logo-on-pure-black.svg',
-};
-
-const src = fileMap[variant];
-const sizeAttr = typeof size === 'number' ? `${size}px` : size;
+const { variant = 'mark', size = 40, tone = 'ink', label } = Astro.props;
+const raw = variant === 'full' ? full : mark;
+// Inline so currentColor works. Drop the source's <title> and its id (repeats break aria on pages with two logos).
+const svg = raw
+  .replace(/<title[^>]*>[\s\S]*?<\/title>\s*/, '')
+  .replace(/<svg([^>]*?)\s+role="img"/, '<svg$1')
+  .replace(/\s+aria-labelledby="[^"]*"/, '')
+  .replace(
+    /<svg/,
+    `<svg width="${size}" height="${size}" ${label ? `role="img" aria-label="${label}"` : 'aria-hidden="true" focusable="false"'}`,
+  );
 ---
 
-<img
-  src={src}
-  alt={alt}
-  width={sizeAttr}
-  height={sizeAttr}
-  loading="eager"
-  style={`width:${sizeAttr};height:${sizeAttr};display:block;`}
-/>
+<span class={`logo logo--${tone}`} style={`width:${size}px;height:${size}px;`} set:html={svg} />
+
+<style>
+  .logo { display: inline-block; flex: none; line-height: 0; }
+  .logo--ink { color: var(--ink); }
+  .logo--cream { color: var(--cream); }
+</style>

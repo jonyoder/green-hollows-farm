@@ -1,88 +1,60 @@
-/* ===== DESIGN TOKENS (Direction A — Appalachian Farmhouse) ===== */
-:root {
-  --color-cream: #F5EDE0;
-  --color-ivory: #FFFAF0;
-  --color-forest: #2A4D3A;
-  --color-brown: #7A5538;
-  --color-rust: #A8493E;
-  --color-tan: #D4B896;
-  --color-body: #2A2522;
-  --color-secondary: #5C4A3A;
-
-  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-
-  --max-width: 1100px;
-  --gutter: clamp(1rem, 4vw, 2.5rem);
-}
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/source-serif-4';
+@import '@fontsource-variable/inter';
+@import './tokens.css';
+@import './components.css';
 
 /* ===== RESET ===== */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { font-size: 16px; -webkit-text-size-adjust: 100%; }
 img, svg { display: block; max-width: 100%; height: auto; }
-button { font: inherit; cursor: pointer; }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+ul { list-style: none; }
 
 /* ===== BASE ===== */
 body {
   font-family: var(--font-body);
-  background: var(--color-cream);
-  color: var(--color-body);
-  line-height: 1.55;
-  font-weight: 400;
+  font-size: 17px;
+  line-height: 1.6;
+  background: var(--cream);
+  color: var(--ink);
+  -webkit-font-smoothing: antialiased;
 }
-
 h1, h2, h3, h4 {
   font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.1;
-  color: var(--color-forest);
-  letter-spacing: -0.01em;
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.15;
+  text-wrap: balance;
 }
-
-h1 { font-size: clamp(2.4rem, 6vw, 3.8rem); }
-h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); }
-h3 { font-size: clamp(1.3rem, 3vw, 1.6rem); }
-
+h1 { font-size: clamp(32px, 6vw, 40px); line-height: 1.1; letter-spacing: -0.01em; }
+h2 { font-size: clamp(24px, 4vw, 28px); line-height: 1.2; }
+h3 { font-size: 22px; line-height: 1.25; }
 p { max-width: 65ch; }
+a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+a:hover { color: var(--forest-deep); }
+:focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
+em { font-style: italic; }
 
-a {
-  color: var(--color-forest);
-  text-decoration: underline;
-  text-underline-offset: 3px;
-  text-decoration-thickness: 1px;
-}
-a:hover { color: var(--color-brown); }
+/* ===== LAYOUT (one container width on every page) ===== */
+.container { max-width: var(--container); margin: 0 auto; padding-inline: var(--space-7); }
+@media (max-width: 720px) { .container { padding-inline: var(--space-4); } }
+.section { padding-block: var(--space-7); }
+@media (min-width: 721px) { .section { padding-block: var(--space-8); } }
 
-em {
-  font-style: italic;
-  color: var(--color-brown);
-}
-
-/* ===== UTILITY ELEMENTS ===== */
+/* ===== TRANSITIONAL: classes the pre-redesign pages still use; Tasks 4-7 replace them ===== */
 .eyebrow {
-  font-family: var(--font-body);
-  font-size: 0.72rem;
-  letter-spacing: 0.32em;
-  text-transform: uppercase;
-  color: var(--color-brown);
-  margin-bottom: 1rem;
+  font-family: var(--font-ui); font-weight: 500; font-size: 12px; line-height: 1;
+  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--space-4);
 }
-
-.tagline {
-  font-family: var(--font-display);
-  font-style: italic;
-  color: var(--color-secondary);
-  font-size: clamp(1rem, 2vw, 1.2rem);
-  max-width: 32ch;
-}
-
-.container {
-  max-width: var(--max-width);
-  margin: 0 auto;
-  padding-left: var(--gutter);
-  padding-right: var(--gutter);
-}
-
-.section {
-  padding-block: clamp(3rem, 8vw, 6rem);
+.tagline { font-style: italic; color: var(--ink-soft); max-width: 32ch; }
+:root {
+  --color-cream: var(--cream);
+  --color-ivory: var(--cream-deep);
+  --color-forest: var(--ink);
+  --color-brown: var(--ink-soft);
+  --color-rust: var(--cranberry);
+  --color-tan: var(--rule);
+  --color-body: var(--ink);
+  --color-secondary: var(--ink-soft);
 }

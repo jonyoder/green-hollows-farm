@@ -2,7 +2,6 @@
 import { getCollection, render } from 'astro:content';
 import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import BuyButton from '../../components/BuyButton.astro';
 
 export async function getStaticPaths() {
   const soaps = (await getCollection('soaps')).filter(s => s.data.status !== 'hidden');
@@ -42,7 +41,7 @@ const extraPhotos = photos.slice(1);
         <p class="price">${price} {currency}</p>
 
         <div class="buy-row">
-          <BuyButton href={stripePaymentLink} inStock={inStock} />
+          {inStock && <a class="ghf-btn ghf-btn--primary" href={stripePaymentLink}>Order by email</a>}
           {!inStock && <p class="restock-note">Restock TBD — email Erin if you'd like to be notified.</p>}
         </div>
 

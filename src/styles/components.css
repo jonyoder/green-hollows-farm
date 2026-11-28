@@ -1,0 +1,78 @@
+/* Ported from design-src/bundle.css: container, buttons, eyebrow, type, price, placeholder, dot.
+   Header, footer, card, label box and cart styles live with their components. */
+
+/* type */
+.ghf-display-xl { font-family: var(--font-display); font-weight: 600; font-size: 56px; line-height: 1.05; letter-spacing: -0.01em; }
+.ghf-display-lg { font-family: var(--font-display); font-weight: 600; font-size: 40px; line-height: 1.1; letter-spacing: -0.01em; }
+.ghf-display-md { font-family: var(--font-display); font-weight: 600; font-size: 28px; line-height: 1.2; }
+.ghf-display-sm { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.25; }
+.ghf-price { font-family: var(--font-display); font-weight: 600; font-size: 18px; line-height: 1; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ghf-signature { font-family: var(--font-display); font-weight: 500; font-style: italic; font-size: 22px; line-height: 1.2; }
+.ghf-body-lg { font-size: 20px; line-height: 1.55; }
+.ghf-body-sm { font-size: 15px; line-height: 1.5; }
+.ghf-caption { font-size: 14px; line-height: 1.5; font-style: italic; }
+.ghf-ui { font-family: var(--font-ui); font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: 0.02em; }
+.ghf-eyebrow { font-family: var(--font-ui); font-weight: 500; font-size: 12px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); display: inline-flex; align-items: center; gap: var(--space-2); }
+.ghf-eyebrow .ghf-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--cranberry); display: inline-block; }
+.ghf-muted { color: var(--ink-soft); }
+
+/* layout */
+.ghf-container { max-width: var(--container); margin: 0 auto; padding: 0 var(--space-7); }
+@media (max-width: 720px) { .ghf-container { padding: 0 var(--space-4); } }
+.ghf-band { background: var(--kraft); color: var(--ink); }
+.ghf-band .ghf-muted { color: var(--ink); }
+.ghf-rule { border: 0; border-top: 1px solid var(--rule); margin: 0; }
+
+/* buttons */
+.ghf-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2);
+  font-family: var(--font-ui); font-weight: 500; font-size: 15px; line-height: 1; letter-spacing: 0.02em;
+  padding: 14px 22px; min-height: 44px; border-radius: var(--radius-sm); text-decoration: none; white-space: nowrap; cursor: pointer; }
+.ghf-btn--primary { background: var(--forest); color: var(--cream); border: 1.5px solid var(--forest); }
+.ghf-btn--primary:hover { background: var(--forest-deep); border-color: var(--forest-deep); color: var(--cream); }
+.ghf-btn--secondary { background: transparent; color: var(--ink); border: 1.5px solid var(--ink); }
+.ghf-btn--secondary:hover { background: var(--ink); color: var(--cream); }
+.ghf-btn--text { padding: 0; min-height: 0; color: var(--forest); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; border-radius: 0; font-size: 14px; }
+.ghf-btn--text:hover { color: var(--forest-deep); }
+.ghf-btn--block { width: 100%; min-height: 52px; font-size: 16px; }
+.ghf-btn[disabled], .ghf-btn--disabled { background: transparent; color: var(--ink-soft); border: 1.5px dashed var(--kraft-deep); cursor: default; }
+.ghf-btn svg { width: 16px; height: 16px; flex: none; }
+
+/* placeholder marker: visible in mockups, never ships */
+.ghf-placeholder { position: relative; outline: 1.5px dashed var(--cranberry); outline-offset: -1.5px; }
+.ghf-placeholder::after { content: attr(data-placeholder); position: absolute; left: 0; top: 0; background: var(--cranberry); color: var(--cream);
+  font-family: var(--font-ui); font-weight: 500; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; padding: 4px 6px; line-height: 1; pointer-events: none; }
+.ghf-placeholder--inline { display: inline-block; padding: 0 4px; outline-offset: 0; }
+.ghf-placeholder--inline::after { display: none; }
+.ghf-placeholder--inline { color: var(--cranberry); }
+
+/* season dot / marker disc */
+.ghf-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--cranberry); display: inline-block; }
+
+
+/* header and footer chrome (from bundle.css) */
+/* header */
+.ghf-header { background: var(--cream); border-bottom: 1px solid var(--rule); }
+.ghf-header__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-5); min-height: 72px; }
+.ghf-brand { display: inline-flex; align-items: center; gap: var(--space-3); color: var(--ink); text-decoration: none; }
+.ghf-brand:hover { color: var(--ink); }
+.ghf-brand .logo, .ghf-brand svg { width: 40px; height: 40px; flex: none; }
+.ghf-brand__name { font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1; letter-spacing: -0.005em; white-space: nowrap; }
+.ghf-nav { display: flex; align-items: center; gap: var(--space-6); list-style: none; margin: 0; padding: 0; }
+.ghf-nav a { font-family: var(--font-ui); font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: 0.02em; color: var(--ink); text-decoration: none; padding: 6px 0; }
+.ghf-nav a:hover, .ghf-nav a[aria-current="page"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; color: var(--ink); }
+.ghf-cartbtn { display: inline-flex; align-items: center; gap: var(--space-2); font-family: var(--font-ui); font-weight: 500; font-size: 14px; letter-spacing: 0.02em; color: var(--ink); min-height: 44px; padding: 0 var(--space-1); }
+.ghf-cartbtn svg { width: 20px; height: 20px; }
+.ghf-cartbtn__count { display: inline-flex; align-items: center; justify-content: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: var(--radius-pill); background: var(--cranberry); color: var(--cream); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ghf-iconbtn { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; color: var(--ink); border-radius: var(--radius-sm); }
+.ghf-iconbtn:hover { background: var(--cream-deep); }
+.ghf-iconbtn svg { width: 22px; height: 22px; }
+
+/* footer */
+.ghf-footer { background: var(--ink); color: var(--cream); }
+.ghf-footer a { color: var(--cream); }
+.ghf-footer a:hover { color: var(--kraft); }
+.ghf-footer__grid { display: grid; grid-template-columns: 200px 1fr 1fr; gap: var(--space-7); padding: var(--space-8) 0; align-items: start; }
+.ghf-footer h4 { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: var(--space-3); color: var(--cream); }
+.ghf-footer ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: var(--space-2); }
+.ghf-footer__base { border-top: 1px solid #f4ebdd33; padding: var(--space-4) 0; display: flex; justify-content: space-between; gap: var(--space-4); flex-wrap: wrap; font-size: 14px; color: var(--kraft); }
+.ghf-cartbtn__count[hidden] { display: none; }
