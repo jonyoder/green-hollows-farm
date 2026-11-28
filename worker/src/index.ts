@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import site from '../../src/data/site.json';
 import { fetchCatalog } from './catalog';
 import { buildSessionParams, type Env } from './checkout';
+import { handleWebhook } from './webhook';
 
 export type { Env };
 
@@ -70,6 +71,7 @@ export default {
       if (request.method === 'POST') return handleCheckout(request, env);
       return json(env, { error: 'Method not allowed.' }, 405);
     }
+    if (pathname === '/stripe-webhook' && request.method === 'POST') return handleWebhook(request, env);
     return new Response('Not found', { status: 404 });
   },
 };
