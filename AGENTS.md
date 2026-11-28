@@ -105,7 +105,7 @@ Change only `name`. Keep the file name, the slug and the photo paths exactly as 
 
 ### Change the email address
 
-The address shown on the site is `email` in `src/data/site.json`; you may change that. But where order and special-order emails are delivered is set in the Worker, and the special-order form's error message has the address written into the Worker code. Those are off-limits. Change the shown address only if Erin also understands that the order emails will keep going to the old address until Jon changes the Worker; tell her this plainly and that this part needs Jon.
+The address shown on the site is `email` in `src/data/site.json`; you may change that. But where order and special-order emails are delivered is a private Worker setting (a secret) that only Jon can set; never write that address anywhere in this guide or in files you create. Also, the special-order form's error message has the address written into the Worker code. Both are off-limits. Change the shown address only if Erin also understands that the order emails will keep going to the old address until Jon changes the Worker; tell her this plainly and that this part needs Jon.
 
 ### Pause all sales (vacation) and turn them back on
 
@@ -146,6 +146,16 @@ Customers who want something custom (a wedding, a large order, a scent mix) use 
 4. Add the items: a line for each soap or product with the quantity and price she agreed with the customer, plus a line for shipping if there is any.
 5. Set when it is due (for example 14 days), then Send invoice. Stripe emails the customer a link to pay.
 6. She makes the order when Stripe shows it as paid.
+
+### Orders that come in by email, text or phone
+
+When someone emails, texts or calls Erin with an order instead of using the website, no code is involved. Walk her through Stripe (dashboard.stripe.com, or the Stripe app on her phone), one step at a time, and never ask for her login or keys:
+
+1. Preferred, an invoice: Invoices, then Create invoice. Add the customer's email, a line for each soap with the quantity, and a shipping line if it is being shipped. Send invoice. Tax is added automatically, and Stripe shows her when it is paid. This keeps the cleanest records.
+2. Quick alternative, a payment link: Payment links, then create a link for the amount agreed, and text or email it to the customer. It works, but the records are less tidy because the soaps are not itemized.
+3. In person (a market, a pickup): use Tap to Pay in the Stripe app on her phone to take a card payment on the spot.
+
+Tell her to change nothing on the website for these orders. The only exception is a soap that this order leaves sold out: then set it to `sold-out` as in "Mark sold out" and push.
 
 ## Before every push
 
