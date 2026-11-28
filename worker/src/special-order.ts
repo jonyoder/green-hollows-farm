@@ -94,7 +94,8 @@ export async function handleSpecialOrder(
   try {
     const { subject, text } = formatSpecialOrderEmail(v.value);
     await deps.sendEmail(env, { to: env.ORDER_EMAIL_TO, replyTo: v.value.email, subject, text });
-  } catch {
+  } catch (e) {
+    console.error('special-order email failed', { name: (e as Error)?.name });
     return json(env, { error: 'Could not send your request. Please email erin@greenhollowsfarm.com.' }, 500);
   }
   return json(env, { ok: true });

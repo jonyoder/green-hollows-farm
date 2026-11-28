@@ -11,6 +11,8 @@ npx wrangler secret put STRIPE_WEBHOOK_SECRET
 npx wrangler secret put TURNSTILE_SECRET
 ```
 
+`TURNSTILE_SECRET` is required before a production deploy: the special-order form only checks Turnstile when it is set, so leaving it out disables spam protection.
+
 Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`, `ORDER_EMAIL_TO`) live in `wrangler.toml`.
 
 ## Commands

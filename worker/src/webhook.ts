@@ -24,7 +24,7 @@ export function formatOrderEmail(
 
   const lines: string[] = [];
   lines.push('Items:');
-  for (const l of lineItems) lines.push(`  ${l.quantity} x ${l.description} (${formatMoney(l.amount_total)})`);
+  for (const l of lineItems) lines.push(`  ${l.quantity} x ${l.description ?? 'Soap'} (${formatMoney(l.amount_total)})`);
   lines.push('');
   if (pickup) {
     lines.push('Pickup: email the customer to arrange a time.');
@@ -92,7 +92,8 @@ export async function handleWebhook(request: Request, env: Env, deps: WebhookDep
       subject,
       text,
     });
-  } catch {
+  } catch (e) {
+    console.error('order email failed', { name: (e as Error)?.name });
     return new Response('Failed', { status: 500 });
   }
   return new Response('ok');

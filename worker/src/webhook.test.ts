@@ -39,6 +39,14 @@ describe('formatOrderEmail', () => {
   });
 });
 
+describe('formatOrderEmail null description', () => {
+  it('falls back to Soap, never null', () => {
+    const { text } = formatOrderEmail(shipSession, [{ quantity: 1, description: null, amount_total: 800 }] as unknown as Stripe.LineItem[]);
+    expect(text).toContain('1 x Soap');
+    expect(text).not.toContain('null');
+  });
+});
+
 describe('handleWebhook', () => {
   const env = { STRIPE_SECRET_KEY: 'sk_test_x', STRIPE_WEBHOOK_SECRET: 'whsec_test', ORDER_EMAIL_TO: 'erin@x.com' } as never;
   const stripe = new Stripe('sk_test_x');
@@ -76,6 +84,12 @@ describe('handleWebhook', () => {
   });
   it('500 when sending throws so Stripe retries', async () => {
     const d = deps(vi.fn().mockRejectedValue(new Error('smtp')));
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect((await handleWebhook(signed('checkout.session.completed'), env, d)).status).toBe(500);
+    const logged = JSON.stringify(spy.mock.calls);
+    expect(logged).toContain('Error');
+    expect(logged).not.toContain('smtp');
+    expect(logged).not.toContain('pat@example.com');
+    spy.mockRestore();
   });
 });

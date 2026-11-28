@@ -72,6 +72,10 @@ describe('handleSpecialOrder', () => {
   });
   it('500 when sending throws', async () => {
     const d = { sendEmail: vi.fn().mockRejectedValue(new Error('x')) };
+    const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     expect((await handleSpecialOrder(req(good), { ...(env as object), TURNSTILE_SECRET: '' } as never, d)).status).toBe(500);
+    expect(JSON.stringify(spy.mock.calls)).not.toContain('pat@example.com');
+    expect(spy).toHaveBeenCalled();
+    spy.mockRestore();
   });
 });
