@@ -9,11 +9,14 @@ cd worker
 npx wrangler secret put STRIPE_SECRET_KEY
 npx wrangler secret put STRIPE_WEBHOOK_SECRET
 npx wrangler secret put TURNSTILE_SECRET
+npx wrangler secret put ORDER_EMAIL_TO
 ```
+
+`ORDER_EMAIL_TO` is required: the address that receives order and special-order emails. It is a secret so the address is not in the public repo; it must be a verified Email Routing destination. The `send_email` binding has no fixed `destination_address`, so it can send to any verified destination.
 
 `TURNSTILE_SECRET` is required before a production deploy: the special-order form only checks Turnstile when it is set, so leaving it out disables spam protection. Deploy it together with `turnstileSiteKey` in `src/data/site.json`: once the secret is set the Worker rejects any request without a valid token, and the form only sends a token when the site key is set, so setting only the secret blocks every special-order request.
 
-Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`, `ORDER_EMAIL_TO`) live in `wrangler.toml`.
+Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`) live in `wrangler.toml`.
 
 ## Commands
 

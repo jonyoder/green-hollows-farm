@@ -8,11 +8,9 @@ routes = [{ pattern = "checkout.greenhollowsfarm.com", custom_domain = true }]
 SITE_ORIGIN = "https://greenhollowsfarm.com"
 PICKUP_POSTAL_CODE = "24086"
 ORDER_EMAIL_FROM = "orders@greenhollowsfarm.com"
-ORDER_EMAIL_TO = "erin@greenhollowsfarm.com"
 
 [[send_email]]
 name = "SEND_EMAIL"
-destination_address = "erin@greenhollowsfarm.com"
 
 # Staging: served on workers.dev, never on the production domain.
 # Deploy with: npx wrangler deploy --env staging
@@ -25,8 +23,6 @@ routes = []
 SITE_ORIGIN = "https://ghf-staging.pages.dev"
 PICKUP_POSTAL_CODE = "24086"
 ORDER_EMAIL_FROM = "orders@greenhollowsfarm.com"
-ORDER_EMAIL_TO = "erin@greenhollowsfarm.com"
 
 [[env.staging.send_email]]
 name = "SEND_EMAIL"
-destination_address = "erin@greenhollowsfarm.com"
