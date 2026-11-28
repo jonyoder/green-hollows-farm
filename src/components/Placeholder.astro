@@ -1,0 +1,9 @@
+---
+// Visible marker for anything not real yet. Block form shows a dashed outline and tag;
+// inline form shows cranberry text. Remove the wrapper when the real thing lands.
+interface Props { inline?: boolean; label?: string }
+const { inline = false, label = 'Placeholder' } = Astro.props;
+---
+{inline
+  ? <span class="ghf-placeholder ghf-placeholder--inline"><slot /></span>
+  : <div class="ghf-placeholder" data-placeholder={label}><slot /></div>}

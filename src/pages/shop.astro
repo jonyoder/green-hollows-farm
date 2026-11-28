@@ -2,26 +2,42 @@
 import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import SoapCard from '../components/SoapCard.astro';
+import Placeholder from '../components/Placeholder.astro';
+import shipping from '../data/shipping.json';
+import site from '../data/site.json';
+import { formatMoney, toCents } from '../../shared/money';
 
-const soaps = (await getCollection('soaps'))
-  .filter(s => s.data.status !== 'hidden')
-  .sort((a, b) => {
-    if ((a.data.status === 'available') !== (b.data.status === 'available')) return a.data.status === 'available' ? -1 : 1;
-    if (a.data.order !== b.data.order) return a.data.order - b.data.order;
-    return a.data.name.localeCompare(b.data.name);
-  });
+const visible = (await getCollection('soaps')).filter(s => s.data.status !== 'hidden');
+const byOrder = (a: typeof visible[number], b: typeof visible[number]) =>
+  a.data.order - b.data.order || a.data.name.localeCompare(b.data.name);
+const available = visible.filter(s => s.data.status === 'available').sort(byOrder);
+const soldOut = visible.filter(s => s.data.status !== 'available').sort(byOrder);
+const soaps = [...available, ...soldOut];
+
+const prices = available.map(s => toCents(s.data.price));
+const barPrice = prices.length ? Math.min(...prices) : null;
+const uniform = prices.every(p => p === barPrice);
+const [small, medium] = shipping.boxes;
 ---
 
-<Base title="Shop" description="All our current soaps — small batches, made on the farm.">
-  <section class="container section">
-    <p class="eyebrow">All soaps</p>
-    <h1>Shop</h1>
-    <p class="tagline">Each batch is small. When a soap is sold out, it'll be back next season.</p>
+<Base title="Shop" description="Handmade soap from Eggleston, Virginia. Small batches, made on the farm.">
+  <section class="ghf-container shop">
+    <div class="shop__head">
+      <h1 class="ghf-display-lg">Shop</h1>
+      <p class="ghf-muted">
+        {barPrice !== null && <>{`${uniform ? 'Bars are' : 'Bars start at'} ${formatMoney(barPrice)}. `}</>}
+        {shipping.estimated ? (
+          <>Up to {small.holdsBars} ship together for <Placeholder inline>{formatMoney(toCents(small.price))}</Placeholder>, up to {medium.holdsBars} for <Placeholder inline>{formatMoney(toCents(medium.price))}</Placeholder>.</>
+        ) : (
+          <>Up to {small.holdsBars} ship together for {formatMoney(toCents(small.price))}, up to {medium.holdsBars} for {formatMoney(toCents(medium.price))}.</>
+        )} Free pickup {site.locationNear}.
+      </p>
+    </div>
 
     {soaps.length === 0 ? (
-      <p class="empty">New batch coming soon — check back in a few weeks.</p>
+      <p class="shop__empty ghf-signature">A new batch is coming soon. Check back in a few weeks.</p>
     ) : (
-      <div class="soap-grid">
+      <div class="shop__grid">
         {soaps.map(soap => <SoapCard soap={soap} />)}
       </div>
     )}
@@ -29,18 +45,11 @@ const soaps = (await getCollection('soaps'))
 </Base>
 
 <style>
-  .soap-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    gap: 1.25rem;
-    margin-top: 2rem;
+  .shop { padding-block: var(--space-8) var(--space-9); display: flex; flex-direction: column; gap: var(--space-7); }
+  .shop__head { display: flex; flex-direction: column; gap: var(--space-3); }
+  .shop__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 56px var(--space-5); }
+  @media (max-width: 720px) {
+    .shop { padding-block: var(--space-6) var(--space-8); gap: var(--space-6); }
+    .shop__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6) var(--space-4); }
   }
-  .empty {
-    margin-top: 2rem;
-    font-family: var(--font-display);
-    font-style: italic;
-    color: var(--color-secondary);
-    font-size: 1.2rem;
-  }
-  h1 { margin-block: 0.5rem 1rem; }
 </style>

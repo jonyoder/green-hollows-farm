@@ -49,12 +49,7 @@ em { font-style: italic; }
 }
 .tagline { font-style: italic; color: var(--ink-soft); max-width: 32ch; }
 :root {
-  --color-cream: var(--cream);
   --color-ivory: var(--cream-deep);
-  --color-forest: var(--ink);
-  --color-brown: var(--ink-soft);
-  --color-rust: var(--cranberry);
   --color-tan: var(--rule);
-  --color-body: var(--ink);
   --color-secondary: var(--ink-soft);
 }

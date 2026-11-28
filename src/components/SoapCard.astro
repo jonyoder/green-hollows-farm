@@ -1,83 +1,33 @@
 ---
 import type { CollectionEntry } from 'astro:content';
 import { Image } from 'astro:assets';
+import { formatMoney, toCents } from '../../shared/money';
 
 interface Props {
   soap: CollectionEntry<'soaps'>;
 }
 
 const { soap } = Astro.props;
-const { name, price, status, batch, photos } = soap.data;
+const { name, price, status, scentNotes, photos } = soap.data;
 const inStock = status === 'available';
-const hero = photos[0];
 const slug = soap.id;
 ---
 
-<a class="soap-card" href={`/shop/${slug}`}>
-  <div class="soap-photo">
-    <Image src={hero} alt={`${name} soap`} width={400} height={400} class="soap-image" />
-    {!inStock && <span class="sold-out">Sold out</span>}
+<article class:list={['ghf-card', { 'ghf-card--soldout': !inStock }]}>
+  <a class="ghf-card__link" href={`/shop/${slug}`}>
+    <Image src={photos[0]} alt={`${name} soap`} width={640} height={800} class="ghf-card__photo" />
+    <span class="ghf-card__name">{name}</span>
+    {scentNotes.length > 0 && <span class="ghf-card__scent">{scentNotes.join(' · ')}</span>}
+  </a>
+  <div class="ghf-card__row">
+    {inStock ? (
+      <>
+        <span class="ghf-price">{formatMoney(toCents(price))}</span>
+        <span class="ghf-sep" aria-hidden="true">·</span>
+        <button class="ghf-btn ghf-btn--text" type="button" data-add-to-cart data-slug={slug} aria-label={`Add ${name} to cart`}>Add</button>
+      </>
+    ) : (
+      <span class="ghf-card__back">Sold out for now</span>
+    )}
   </div>
-  <div class="soap-meta">
-    <h3>{name}</h3>
-    {batch && <p class="batch">{batch}</p>}
-    <p class="price">${price}</p>
-  </div>
-</a>
-
-<style>
-  .soap-card {
-    display: block;
-    background: var(--color-ivory);
-    border: 1px solid var(--color-tan);
-    border-radius: 8px;
-    overflow: hidden;
-    text-decoration: none;
-    color: inherit;
-    transition: transform 0.15s ease, box-shadow 0.15s ease;
-  }
-  .soap-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(42, 37, 34, 0.08);
-  }
-  .soap-photo {
-    position: relative;
-    aspect-ratio: 1;
-    background: var(--color-cream);
-  }
-  .soap-image { width: 100%; height: 100%; object-fit: cover; }
-  .sold-out {
-    position: absolute;
-    top: 0.75rem;
-    right: 0.75rem;
-    background: var(--color-rust);
-    color: var(--color-ivory);
-    font-family: var(--font-body);
-    font-size: 0.7rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    padding: 0.25rem 0.6rem;
-    border-radius: 4px;
-  }
-  .soap-meta { padding: 1rem 1rem 1.25rem; }
-  .soap-meta h3 {
-    font-family: var(--font-display);
-    font-size: 1.2rem;
-    color: var(--color-forest);
-    font-weight: 500;
-    margin: 0;
-  }
-  .batch {
-    font-family: var(--font-display);
-    font-style: italic;
-    color: var(--color-brown);
-    font-size: 0.9rem;
-    margin-top: 0.15rem;
-  }
-  .price {
-    font-family: var(--font-display);
-    color: var(--color-forest);
-    font-size: 1.05rem;
-    margin-top: 0.5rem;
-  }
-</style>
+</article>

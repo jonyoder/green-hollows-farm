@@ -1,0 +1,9 @@
+---
+interface Props { slug: string; max: number; value?: number; small?: boolean }
+const { slug, max, value = 1, small = false } = Astro.props;
+---
+<div class:list={['ghf-qty', { 'ghf-qty--sm': small }]} role="group" aria-label="Quantity" data-qty-for={slug} data-qty-max={max}>
+  <button type="button" aria-label="One fewer" data-qty-step="-1">&minus;</button>
+  <output aria-live="polite">{value}</output>
+  <button type="button" aria-label="One more" data-qty-step="1">+</button>
+</div>
