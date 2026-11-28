@@ -1,0 +1,15 @@
+name = "ghf-checkout"
+main = "src/index.ts"
+compatibility_date = "2026-11-28"
+compatibility_flags = ["nodejs_compat"]
+routes = [{ pattern = "checkout.greenhollowsfarm.com", custom_domain = true }]
+
+[vars]
+SITE_ORIGIN = "https://greenhollowsfarm.com"
+PICKUP_POSTAL_CODE = "24086"
+ORDER_EMAIL_FROM = "orders@greenhollowsfarm.com"
+ORDER_EMAIL_TO = "erin@greenhollowsfarm.com"
+
+[[send_email]]
+name = "SEND_EMAIL"
+destination_address = "erin@greenhollowsfarm.com"

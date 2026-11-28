@@ -24,7 +24,10 @@ function best(bars: number, sorted: Box[], i: number): Result | null {
 
 export function packBoxes(bars: number, boxes: Box[]): Packing {
   if (bars <= 0) return { boxes: [], totalCents: 0 };
-  const sorted = boxes.slice().sort((a, b) => b.holdsBars - a.holdsBars);
+  const usable = boxes.filter(
+    (b) => Number.isFinite(b.holdsBars) && b.holdsBars >= 1 && Number.isFinite(b.priceCents) && b.priceCents >= 0,
+  );
+  const sorted = usable.sort((a, b) => b.holdsBars - a.holdsBars);
   const result = best(bars, sorted, 0);
   if (!result) return { boxes: [], totalCents: 0 };
   return {
