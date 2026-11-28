@@ -8,6 +8,6 @@ export default defineConfig({
     },
   },
   test: {
-    include: ['shared/**/*.test.ts', 'src/**/*.test.ts', 'worker/**/*.test.ts'],
+    include: ['shared/**/*.test.ts', 'src/**/*.test.ts', 'worker/**/*.test.ts', 'scripts/**/*.test.mjs'],
   },
 });
