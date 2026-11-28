@@ -24,7 +24,6 @@ const { Content } = await render(soap);
 const { name, price, status, batch, scentNotes, ingredients, description, photos } = soap.data;
 const inStock = status === 'available';
 const priceText = formatMoney(toCents(price));
-const orderByEmail = `mailto:${site.email}?subject=${encodeURIComponent('Order: ' + name)}`;
 const isStub = (text: string) => /to come\.?$/i.test(text.trim());
 
 const cells = [
@@ -61,7 +60,6 @@ const cells = [
               <QuantityStepper slug={soap.id} max={site.maxPerScent} />
               <button class="ghf-btn ghf-btn--primary ghf-btn--block" type="button" data-add-to-cart data-slug={soap.id} data-qty-from={soap.id}>Add to cart · {priceText}</button>
             </div>
-            <a class="ghf-btn ghf-btn--text" href={orderByEmail}>Order by email</a>
           </div>
         ) : (
           <p class="ghf-signature">Sold out for now. <a href={`mailto:${site.email}?subject=${encodeURIComponent('Next batch: ' + name)}`}>Email Erin</a> to hear when it is back.</p>
