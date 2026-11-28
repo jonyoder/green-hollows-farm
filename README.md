@@ -1,12 +1,12 @@
 # Green Hollows Farm
 
-Small-batch handmade soap from Blacksburg, Virginia. Live at <https://greenhollowsfarm.com>.
+Small-batch handmade soap from Eggleston, Virginia, near Blacksburg. Live at <https://greenhollowsfarm.com>.
 
 ## Stack
 
 - [Astro](https://astro.build) static site generator (v6)
 - Markdown content collections for soap entries
-- [Stripe Payment Links](https://stripe.com/payments/payment-links) for checkout
+- Stripe Checkout through a Cloudflare Worker in `worker/` (see `worker/README.md`)
 - [GitHub Pages](https://pages.github.com) for hosting, deployed via GitHub Actions
 - Cloudflare for DNS
 
@@ -18,54 +18,30 @@ npm run dev      # http://localhost:4321
 npm run build    # produces ./dist/
 ```
 
-## Adding a new soap
+## Running the shop
 
-1. **Create a Stripe Payment Link** for the product in [Stripe Dashboard](https://dashboard.stripe.com/payment-links). Copy the URL.
-2. **Add a new file** at `src/content/soaps/<slug>.md` with the schema below (see existing soaps for examples).
-3. **Drop the soap photo(s)** into `src/content/soaps/_photos/`. Astro auto-optimizes to multiple sizes and webp.
-4. **Commit and push** to `main` — GitHub Actions builds and deploys automatically (typically ~45 seconds).
+Day-to-day changes (adding or hiding a soap, prices, shipping, stockists) are described in [AGENTS.md](AGENTS.md), which is written for the AI assistant Erin uses. Read it first. Tests, build and checks:
 
-### Soap frontmatter schema
-
-```yaml
----
-name: Christmas Fig              # required
-price: 8                         # required, USD by default
-inStock: true                    # default true
-batch: winter batch              # optional — e.g. "winter batch", "holiday 2026"
-scentNotes:                      # optional list
-  - sweet
-  - dense
-ingredients: Saponified olive…   # required, single paragraph
-description: A warm, dense…      # required, short (card + detail intro)
-story: |                          # optional long-form (renders on detail page)
-  A winter batch — the kitchen smelled like jam for three days while it was curing.
-photos:                          # required, hero first
-  - ./_photos/christmas-fig.jpg
-stripePaymentLink: https://buy.stripe.com/…   # required
-featured: true                   # default false — show on homepage grid
-order: 10                        # default 100 — lower sorts first
----
+```bash
+npm test && npm run build && npm run check
 ```
+
+Soap files live in `src/content/soaps/` and photos are added with `node scripts/import-photo.mjs`; the exact file format is in AGENTS.md and `src/content.config.ts`.
 
 ## Project structure
 
 ```
 src/
-├── content/
-│   ├── soaps/                # one .md per soap; photos in _photos/
-│   └── content.config.ts     # content collection schema
-├── components/               # Logo, Header, Footer, SoapCard, BuyButton
+├── content/soaps/            # one .md per soap; photos in _photos/
+├── content.config.ts         # soap schema
+├── data/                     # site.json, shipping.json, stockists.json
+├── components/               # Logo, Header, Footer, SoapCard, CartDrawer, ...
 ├── layouts/Base.astro        # master layout: head, fonts, header, footer
-├── pages/
-│   ├── index.astro           # /
-│   ├── shop.astro            # /shop
-│   ├── shop/[slug].astro     # /shop/<soap-slug>
-│   ├── story.astro           # /story
-│   ├── find-us.astro         # /find-us
-│   ├── contact.astro         # /contact
-│   └── 404.astro
-└── styles/global.css         # design tokens + base styles
+├── pages/                    # home, shop, shop/[slug], story, find-us, contact, thanks, 404
+└── styles/                   # design tokens + base styles
+worker/                       # Cloudflare Worker: checkout, order email, special orders
+shared/                       # money and shipping logic used by site and Worker
+scripts/                      # import-photo.mjs, check-dist.mjs, logo tools
 public/
 ├── logo/                     # 5 background variants of the brand mark
 ├── favicon.svg               # primary logo as favicon
