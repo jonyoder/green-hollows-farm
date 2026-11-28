@@ -25,7 +25,8 @@ describe('sendEmail (real path)', () => {
     expect(m.raw).toMatch(/^From:.*<orders@greenhollowsfarm.com>/m);
     expect(m.raw).toMatch(/^To:.*erin@greenhollowsfarm.com/m);
     expect(m.raw).toMatch(/^Reply-To:.*<pat@example.com>/m);
-    expect(m.raw).toMatch(/^Subject: Hello there/m);
+    const subj = /^Subject: =\?utf-8\?B\?(.+)\?=$/m.exec(m.raw);
+    expect(subj && Buffer.from(subj[1], 'base64').toString('utf8')).toBe('Hello there');
     expect(m.raw).toContain('Body line one');
   });
   it('omits Reply-To when unset', async () => {
