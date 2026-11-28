@@ -3,24 +3,10 @@ import site from '../../src/data/site.json';
 import { fetchCatalog } from './catalog';
 import { buildSessionParams, type Env } from './checkout';
 import { handleWebhook } from './webhook';
+import { handleSpecialOrder } from './special-order';
+import { cors, json } from './http';
 
 export type { Env };
-
-function cors(env: Env): Record<string, string> {
-  return {
-    'Access-Control-Allow-Origin': env.SITE_ORIGIN,
-    'Access-Control-Allow-Methods': 'POST, OPTIONS',
-    'Access-Control-Allow-Headers': 'Content-Type',
-    Vary: 'Origin',
-  };
-}
-
-function json(env: Env, body: unknown, status = 200): Response {
-  return new Response(JSON.stringify(body), {
-    status,
-    headers: { 'Content-Type': 'application/json', ...cors(env) },
-  });
-}
 
 async function handleCheckout(request: Request, env: Env): Promise<Response> {
   let body: any;
@@ -69,6 +55,11 @@ export default {
     if (pathname === '/checkout') {
       if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env) });
       if (request.method === 'POST') return handleCheckout(request, env);
+      return json(env, { error: 'Method not allowed.' }, 405);
+    }
+    if (pathname === '/special-order') {
+      if (request.method === 'OPTIONS') return new Response(null, { status: 204, headers: cors(env) });
+      if (request.method === 'POST') return handleSpecialOrder(request, env);
       return json(env, { error: 'Method not allowed.' }, 405);
     }
     if (pathname === '/stripe-webhook' && request.method === 'POST') return handleWebhook(request, env);
