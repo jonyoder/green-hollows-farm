@@ -1,0 +1,7 @@
+{
+  "estimated": true,
+  "boxes": [
+    { "name": "small", "holdsBars": 3, "price": 6 },
+    { "name": "medium", "holdsBars": 6, "price": 9 }
+  ]
+}

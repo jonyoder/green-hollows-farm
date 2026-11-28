@@ -4,8 +4,9 @@ import Base from '../layouts/Base.astro';
 import SoapCard from '../components/SoapCard.astro';
 
 const soaps = (await getCollection('soaps'))
+  .filter(s => s.data.status !== 'hidden')
   .sort((a, b) => {
-    if (a.data.inStock !== b.data.inStock) return a.data.inStock ? -1 : 1;
+    if ((a.data.status === 'available') !== (b.data.status === 'available')) return a.data.status === 'available' ? -1 : 1;
     if (a.data.order !== b.data.order) return a.data.order - b.data.order;
     return a.data.name.localeCompare(b.data.name);
   });

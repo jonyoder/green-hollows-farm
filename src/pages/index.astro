@@ -4,9 +4,9 @@ import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
 import SoapCard from '../components/SoapCard.astro';
 
-const soaps = await getCollection('soaps');
+const soaps = (await getCollection('soaps')).filter(s => s.data.status !== 'hidden');
 const featured = soaps
-  .filter(s => s.data.featured)
+  .filter(s => s.data.status === 'available')
   .sort((a, b) => a.data.order - b.data.order)
   .slice(0, 4);
 ---

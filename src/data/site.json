@@ -1,0 +1,10 @@
+{
+  "email": "erin@greenhollowsfarm.com",
+  "location": "Eggleston, Virginia",
+  "locationNear": "near Blacksburg",
+  "pickupLabel": "Pick up near Blacksburg",
+  "pickupPostalCode": "24086",
+  "maxPerScent": 6,
+  "workerUrl": "https://checkout.greenhollowsfarm.com",
+  "turnstileSiteKey": ""
+}

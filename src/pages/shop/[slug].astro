@@ -5,7 +5,7 @@ import Base from '../../layouts/Base.astro';
 import BuyButton from '../../components/BuyButton.astro';
 
 export async function getStaticPaths() {
-  const soaps = await getCollection('soaps');
+  const soaps = (await getCollection('soaps')).filter(s => s.data.status !== 'hidden');
   return soaps.map((soap) => ({
     params: { slug: soap.id },
     props: { soap },
@@ -14,7 +14,9 @@ export async function getStaticPaths() {
 
 const { soap } = Astro.props;
 const { Content } = await render(soap);
-const { name, price, currency, inStock, batch, scentNotes, ingredients, description, story, photos, stripePaymentLink } = soap.data;
+const { name, price, currency, status, batch, scentNotes, ingredients, description, photos } = soap.data;
+const inStock = status === 'available';
+const stripePaymentLink = `mailto:erin@greenhollowsfarm.com?subject=${encodeURIComponent('Order: ' + name)}`;
 const hero = photos[0];
 const extraPhotos = photos.slice(1);
 ---
@@ -56,7 +58,7 @@ const extraPhotos = photos.slice(1);
           <p>{ingredients}</p>
         </div>
 
-        {story && (
+        {soap.body?.trim() && (
           <div class="story-block">
             <p class="eyebrow">About this batch</p>
             <Content />

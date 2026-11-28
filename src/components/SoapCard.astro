@@ -7,7 +7,8 @@ interface Props {
 }
 
 const { soap } = Astro.props;
-const { name, price, inStock, batch, photos } = soap.data;
+const { name, price, status, batch, photos } = soap.data;
+const inStock = status === 'available';
 const hero = photos[0];
 const slug = soap.id;
 ---
