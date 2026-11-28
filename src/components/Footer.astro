@@ -1,5 +1,6 @@
 ---
 import Logo from './Logo.astro';
+import stockists from '../data/stockists.json';
 const year = new Date().getFullYear();
 ---
 
@@ -12,14 +13,24 @@ const year = new Date().getFullYear();
         <p>Soap made by hand, in small batches, in Eggleston, Virginia.</p>
         <p><a href="mailto:erin@greenhollowsfarm.com">erin@greenhollowsfarm.com</a></p>
       </div>
-      <div>
-        <p class="ghf-footer__title">Site</p>
-        <ul>
-          <li><a href="/shop">Shop</a></li>
-          <li><a href="/story">Story</a></li>
-          <li><a href="/find-us">Find us</a></li>
-          <li><a href="/contact">Contact</a></li>
-        </ul>
+      <div class="ghf-footer__cols">
+        <div>
+          <p class="ghf-footer__title">Site</p>
+          <ul>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="/story">Story</a></li>
+            <li><a href="/find-us">Find us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ghf-footer__title">In person</p>
+          <ul>
+            {stockists.map(s => (
+              <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a>{s.place.includes(',') && <> <span class="ghf-footer__place">{s.place}</span></>}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
     <div class="ghf-footer__base">
@@ -31,6 +42,8 @@ const year = new Date().getFullYear();
 
 <style>
   .ghf-footer { margin-top: auto; }
+  .ghf-footer__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--space-5); }
+  .ghf-footer__place { color: var(--kraft); white-space: nowrap; }
   .ghf-footer :global(p) { margin-bottom: var(--space-2); }
   .ghf-footer__title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: var(--space-3) !important; color: var(--cream); }
   @media (max-width: 720px) {

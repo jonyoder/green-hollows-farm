@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import site from '../data/site.json';
+import stockists from '../data/stockists.json';
 ---
 
 <Base title="Find Us" description="Where to find Green Hollows Farm soap in person: Sweet Providence in Floyd, Virginia, and Burg Box.">
@@ -11,19 +12,14 @@ import site from '../data/site.json';
     </div>
 
     <div class="find__list">
-      <section class="find__item">
-        <h2 class="ghf-display-sm">Sweet Providence</h2>
-        <p class="ghf-muted">Floyd, VA</p>
-        <p>Stop in for a Christmas tree and pick up a few bars. Sweet Providence is open in November and December.</p>
-        <p><a href="https://www.roanokechristmastrees.com" rel="noopener" target="_blank">roanokechristmastrees.com</a></p>
-      </section>
-
-      <section class="find__item">
-        <h2 class="ghf-display-sm">Burg Box</h2>
-        <p class="ghf-muted">Year-round</p>
-        <p>Curated gift boxes celebrating the Virginia Tech and Blacksburg community. Our soap is a regular feature.</p>
-        <p><a href="https://www.theburgbox.com" rel="noopener" target="_blank">theburgbox.com</a></p>
-      </section>
+      {stockists.map(s => (
+        <section class="find__item">
+          <h2 class="ghf-display-sm">{s.name}</h2>
+          <p class="ghf-muted">{s.place}</p>
+          <p>{s.blurb}</p>
+          <p><a href={s.url} rel="noopener" target="_blank">{s.linkText}</a></p>
+        </section>
+      ))}
 
       <section class="find__item find__wholesale">
         <h2 class="ghf-display-sm">Carry our soap</h2>
