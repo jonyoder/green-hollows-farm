@@ -6,85 +6,85 @@ const pathname = Astro.url.pathname.replace(/\/$/, '') || '/';
 const links = [
   { href: '/shop', label: 'Shop' },
   { href: '/story', label: 'Story' },
-  { href: '/find-us', label: 'Find Us' },
+  { href: '/find-us', label: 'Find us' },
   { href: '/contact', label: 'Contact' },
 ];
 ---
 
-<header class="site-header">
-  <div class="container header-grid">
-    <a href="/" class="brand" aria-label="Green Hollows Farm — home">
-      <Logo variant="cream" size={56} />
-      <span class="brand-text">Green Hollows<br /><em>Farm</em></span>
-    </a>
-    <nav aria-label="Primary">
-      <ul>
-        {links.map(link => (
-          <li>
-            <a
-              href={link.href}
-              class={pathname === link.href ? 'is-current' : ''}
-              aria-current={pathname === link.href ? 'page' : undefined}
-            >{link.label}</a>
-          </li>
-        ))}
-      </ul>
-    </nav>
+<header class="ghf-header" data-header>
+  <div class="ghf-container">
+    <div class="ghf-header__row">
+      <a href="/" class="ghf-brand" aria-label="Green Hollows Farm, home">
+        <Logo variant="mark" size={40} />
+        <span class="ghf-brand__name">Green Hollows Farm</span>
+      </a>
+      <nav aria-label="Primary" class="nav-desktop">
+        <ul class="ghf-nav">
+          {links.map(link => (
+            <li>
+              <a href={link.href} aria-current={pathname === link.href || pathname.startsWith(link.href + '/') ? 'page' : undefined}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="ghf-cartbtn" data-cart-open aria-label="Open cart">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+          <span class="cart-word">Cart</span>
+          <span class="ghf-cartbtn__count" data-cart-count hidden>0</span>
+        </button>
+        <button type="button" class="ghf-iconbtn menu-toggle" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+        </button>
+      </div>
+    </div>
   </div>
+  <nav id="mobile-menu" class="mobile-menu" aria-label="Primary" hidden>
+    <ul>
+      {links.map(link => (
+        <li><a href={link.href} aria-current={pathname === link.href || pathname.startsWith(link.href + '/') ? 'page' : undefined}>{link.label}</a></li>
+      ))}
+    </ul>
+  </nav>
 </header>
 
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.getElementById('mobile-menu');
+  function setOpen(open: boolean) {
+    if (!toggle || !menu) return;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    menu.hidden = !open;
+  }
+  toggle?.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && toggle?.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+</script>
+
 <style>
-  .site-header {
-    padding-block: 1.25rem;
-    border-bottom: 1px solid var(--color-tan);
+  .header-actions { display: flex; align-items: center; gap: var(--space-2); }
+  .menu-toggle { display: none; }
+  .mobile-menu { display: none; border-top: 1px solid var(--rule); background: var(--cream); }
+  .mobile-menu ul { padding: var(--space-3) var(--space-4) var(--space-5); display: flex; flex-direction: column; }
+  .mobile-menu a {
+    display: block; padding: var(--space-3) 0;
+    font-family: var(--font-display); font-weight: 600; font-size: 22px; line-height: 1.25;
+    color: var(--ink); text-decoration: none;
   }
-  .header-grid {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-  }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    text-decoration: none;
-    color: var(--color-forest);
-  }
-  .brand-text {
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-    line-height: 1.05;
-    font-weight: 500;
-  }
-  .brand-text em {
-    font-style: italic;
-    color: var(--color-brown);
-  }
-  nav ul {
-    list-style: none;
-    display: flex;
-    gap: 1.75rem;
-  }
-  nav a {
-    font-family: var(--font-body);
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    text-decoration: none;
-    color: var(--color-secondary);
-    padding-block: 0.25rem;
-    border-bottom: 1px solid transparent;
-  }
-  nav a:hover { color: var(--color-forest); }
-  nav a.is-current {
-    color: var(--color-forest);
-    border-bottom-color: var(--color-forest);
-  }
-  @media (max-width: 560px) {
-    .header-grid { justify-content: center; }
-    nav ul { gap: 1rem; }
-    nav a { font-size: 0.78rem; letter-spacing: 0.1em; }
+  .mobile-menu a[aria-current='page'] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1.5px; }
+
+  @media (max-width: 720px) {
+    .ghf-header__row { min-height: 60px; gap: var(--space-3); }
+    :global(.ghf-brand .logo), :global(.ghf-brand svg) { width: 32px; height: 32px; }
+    .ghf-brand__name { font-size: 18px; }
+    .nav-desktop { display: none; }
+    .menu-toggle { display: inline-flex; }
+    .cart-word { display: none; }
+    .mobile-menu:not([hidden]) { display: block; }
   }
 </style>

@@ -1,48 +1,53 @@
 ---
+import Logo from './Logo.astro';
+import stockists from '../data/stockists.json';
 const year = new Date().getFullYear();
 ---
 
-<footer class="site-footer">
-  <div class="container footer-grid">
-    <div>
-      <p class="eyebrow">Green Hollows Farm</p>
-      <p class="tagline">Soap made by hand, in small batches, in Blacksburg, Virginia.</p>
+<footer class="ghf-footer">
+  <div class="ghf-container">
+    <div class="ghf-footer__grid">
+      <Logo variant="full" size={160} tone="cream" label="Green Hollows Farm seal" />
+      <div>
+        <p class="ghf-footer__title">Green Hollows Farm</p>
+        <p>Soap made by hand, in small batches, in Eggleston, Virginia.</p>
+        <p><a href="mailto:erin@greenhollowsfarm.com">erin@greenhollowsfarm.com</a></p>
+      </div>
+      <div class="ghf-footer__cols">
+        <div>
+          <p class="ghf-footer__title">Site</p>
+          <ul>
+            <li><a href="/shop">Shop</a></li>
+            <li><a href="/story">Story</a></li>
+            <li><a href="/find-us">Find us</a></li>
+            <li><a href="/contact">Contact</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="ghf-footer__title">In person</p>
+          <ul>
+            {stockists.map(s => (
+              <li><a href={s.url} rel="noopener" target="_blank">{s.name}</a>{s.place.includes(',') && <> <span class="ghf-footer__place">{s.place}</span></>}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
     </div>
-    <div>
-      <p class="eyebrow">Contact</p>
-      <p><a href="mailto:erin@greenhollowsfarm.com">erin@greenhollowsfarm.com</a></p>
-    </div>
-    <div class="copyright">
-      <p>&copy; {year} Green Hollows Farm</p>
+    <div class="ghf-footer__base">
+      <span>&copy; {year} Green Hollows Farm</span>
+      <span>Eggleston, Virginia</span>
     </div>
   </div>
 </footer>
 
 <style>
-  .site-footer {
-    margin-top: auto;
-    padding-block: 3rem 2rem;
-    border-top: 1px solid var(--color-tan);
-    background: rgba(212, 184, 150, 0.15);
-  }
-  .footer-grid {
-    display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr;
-    gap: 2rem;
-    align-items: start;
-  }
-  .footer-grid p { margin-bottom: 0.25rem; }
-  .copyright {
-    align-self: end;
-    text-align: right;
-    font-size: 0.85rem;
-    color: var(--color-secondary);
-  }
-  @media (max-width: 700px) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: 1.5rem;
-    }
-    .copyright { text-align: left; }
+  .ghf-footer { margin-top: auto; }
+  .ghf-footer__cols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); gap: var(--space-5); }
+  .ghf-footer__place { color: var(--kraft); white-space: nowrap; }
+  .ghf-footer :global(p) { margin-bottom: var(--space-2); }
+  .ghf-footer__title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: var(--space-3) !important; color: var(--cream); }
+  @media (max-width: 720px) {
+    .ghf-footer__grid { grid-template-columns: 1fr; gap: var(--space-6); padding: var(--space-7) 0; }
+    .ghf-footer :global(.logo), .ghf-footer :global(.logo svg) { width: 128px !important; height: 128px !important; }
   }
 </style>

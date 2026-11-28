@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Thank you" description="Your order is in." noindex>
+  <section class="ghf-container thanks">
+    <h1 class="ghf-display-lg">Thank you. Your order is in.</h1>
+    <p>If you chose pickup, Erin will email you to arrange a time.</p>
+    <p><a class="ghf-btn ghf-btn--secondary" href="/shop">Back to the shop</a></p>
+  </section>
+</Base>
+
+<script>
+  import { CART_KEY } from '../lib/cart';
+  // The order is placed: empty the cart, and tell the drawer if it already read the old one.
+  try { localStorage.removeItem(CART_KEY); } catch {}
+  window.dispatchEvent(new StorageEvent('storage', { key: CART_KEY }));
+</script>
+
+<style>
+  .thanks { padding-block: var(--space-9); display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  @media (max-width: 720px) { .thanks { padding-block: var(--space-8); } }
+</style>

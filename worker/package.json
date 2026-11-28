@@ -1,0 +1,19 @@
+{
+  "name": "ghf-checkout",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "cd .. && npx vitest run worker",
+    "typecheck": "tsc --noEmit",
+    "deploy": "wrangler deploy"
+  },
+  "dependencies": {
+    "mimetext": "^3.0.28",
+    "stripe": "^18.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261127.1",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.0.0"
+  }
+}

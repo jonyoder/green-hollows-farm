@@ -1,42 +1,47 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import SpecialOrderForm from '../components/SpecialOrderForm.astro';
+import box from '../assets/photos/box-of-bars.jpg';
+import site from '../data/site.json';
 ---
 
-<Base title="Contact" description="Get in touch with Green Hollows Farm — orders, wholesale, and custom requests.">
-  <article class="container section contact-page">
-    <p class="eyebrow">Contact</p>
-    <h1>Say hello.</h1>
-    <p class="tagline">All inquiries go to one email — Erin reads them all.</p>
-
-    <div class="contact-grid">
-      <section>
-        <p class="eyebrow">Email</p>
-        <p class="email-link"><a href="mailto:erin@greenhollowsfarm.com">erin@greenhollowsfarm.com</a></p>
-      </section>
-
-      <section>
-        <p class="eyebrow">Custom orders</p>
-        <p>Wedding favors, party favors, gift baskets, or scent requests — happy to talk. Mention what you have in mind and a rough date.</p>
-      </section>
-
-      <section>
-        <p class="eyebrow">Wholesale</p>
-        <p>Boutiques, gift-box makers, B&amp;Bs, and craft fairs welcome. Quantity, format, and timing — I'll send a price sheet.</p>
-      </section>
+<Base title="Contact" description="Get in touch with Green Hollows Farm about orders, wholesale, and special orders.">
+  <section class="ghf-container contact">
+    <div class="contact__head">
+      <h1 class="ghf-display-lg">Say hello.</h1>
+      <p class="ghf-muted">All inquiries go to one email. Erin reads them all.</p>
+      <p><a class="ghf-btn ghf-btn--primary" href={`mailto:${site.email}`}>{site.email}</a></p>
     </div>
-  </article>
+
+    <section class="contact__wholesale">
+      <h2 class="ghf-display-sm">Wholesale</h2>
+      <p>Boutiques, gift-box makers, B&amp;Bs, and craft fairs are welcome. Tell me the quantity and timing and I'll send a price sheet.</p>
+    </section>
+
+    <section class="contact__special" id="special-orders">
+      <Image class="contact__photo" src={box} alt="A box of Green Hollows Farm soap bars" widths={[560, 1120]} sizes="(max-width: 720px) 100vw, 480px" loading="lazy" />
+      <div class="contact__special-text">
+        <h2 class="ghf-display-md">Special orders</h2>
+        <p>Wedding favors, party favors, gift baskets, or a scent you have in mind. Tell me what you're picturing and roughly when you need it.</p>
+        <p class="ghf-muted">Special orders take about six weeks, because the soap needs time to cure. If we need to order ingredients, it can take a little longer.</p>
+        <SpecialOrderForm />
+      </div>
+    </section>
+  </section>
 </Base>
 
 <style>
-  .contact-page { max-width: 720px; }
-  .contact-grid {
-    display: grid;
-    gap: 2rem;
-    margin-top: 2.5rem;
+  .contact { padding-block: var(--space-8) var(--space-9); display: flex; flex-direction: column; gap: var(--space-8); }
+  .contact__head { display: flex; flex-direction: column; gap: var(--space-3); align-items: flex-start; }
+  .contact__head p:last-child { margin-top: var(--space-3); }
+  .contact__wholesale { display: flex; flex-direction: column; gap: var(--space-2); border-top: 1px solid var(--rule); padding-top: var(--space-6); max-width: 65ch; }
+  .contact__special { display: grid; grid-template-columns: 480px minmax(0, 1fr); gap: var(--space-8); align-items: start; border-top: 1.5px solid var(--ink); padding-top: var(--space-7); scroll-margin-top: var(--space-5); }
+  .contact__photo { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+  .contact__special-text { display: flex; flex-direction: column; gap: var(--space-4); }
+  @media (max-width: 860px) {
+    .contact__special { grid-template-columns: 1fr; gap: var(--space-6); }
+    .contact__photo { aspect-ratio: 5 / 4; }
   }
-  .email-link {
-    font-family: var(--font-display);
-    font-size: 1.4rem;
-    margin-top: 0.25rem;
-  }
+  @media (max-width: 720px) { .contact { padding-block: var(--space-6) var(--space-8); gap: var(--space-7); } }
 </style>

@@ -12,5 +12,5 @@ export default defineConfig({
   },
 
   trailingSlash: 'never',
-  integrations: [sitemap()],
+  integrations: [sitemap({ filter: (page) => !/\/(thanks|404)\/?$/.test(page) })],
 });

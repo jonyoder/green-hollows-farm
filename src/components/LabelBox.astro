@@ -1,0 +1,23 @@
+---
+// The physical label, flattened. At most three cells; empty cells are left out.
+interface Props { cells: { title: string; text: string; placeholder?: boolean }[] }
+import Placeholder from './Placeholder.astro';
+const { cells } = Astro.props;
+---
+<section class="ghf-label" aria-label="Label: ingredients and scent notes">
+  <div class="ghf-label__head">Green Hollows Farm</div>
+  <div class="ghf-label__body">
+    <div class="ghf-label__side" aria-hidden="true"><span>Soap</span></div>
+    <div class="ghf-label__main">
+      {cells.map((cell, i) => (
+        <>
+          {i > 0 && <hr class="ghf-label__rule" />}
+          <div>
+            <div class="ghf-label__title">{cell.title}</div>
+            <p class="ghf-label__text">{cell.placeholder ? <Placeholder inline>{cell.text}</Placeholder> : cell.text}</p>
+          </div>
+        </>
+      ))}
+    </div>
+  </div>
+</section>
