@@ -43,6 +43,9 @@ jobs:
       - name: Build with Astro
         run: npm run build
 
+      - name: Check built site
+        run: npm run check
+
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

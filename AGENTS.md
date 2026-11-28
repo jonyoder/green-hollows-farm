@@ -10,6 +10,10 @@ This file is for an AI assistant (Claude Code, ChatGPT Codex, or similar) workin
 - If a request is ambiguous (two soaps could match), ask which one. If a soap she names is not on the site, say so, and offer the closest match from the list in `src/content/soaps/` if there is one.
 - Erin works directly on the `main` branch. A push to `main` deploys the public site. There is no staging copy, so never push anything that has not passed the checks below.
 
+## Setup on a fresh copy
+
+You need Node 22.12 or newer. On a fresh clone run `npm ci` in the repository folder and again inside `worker/` (the tests load the Worker's packages). Do this once; skip it if `node_modules` already exists.
+
 ## Where things are
 
 | What | File |
@@ -19,6 +23,7 @@ This file is for an AI assistant (Claude Code, ChatGPT Codex, or similar) workin
 | Shipping boxes and prices | `src/data/shipping.json` |
 | Email address, pickup wording, per-scent limit | `src/data/site.json` |
 | Stores that carry the soap (Find Us page) | `src/data/stockists.json` |
+| Photos used on the site pages (barn, lineup, box of bars) | `src/assets/photos/` |
 | Story page text | `src/pages/story.astro` |
 | Thank-you page after an order | `src/pages/thanks.astro` |
 | Order system (checkout, order email) | `worker/` (do not edit; see "Never touch") |
@@ -58,7 +63,7 @@ Rules for each setting:
 - `photos`: required, at least one, first is the main photo. Paths look like `./_photos/<slug>.jpg` or `./_photos/<slug>-1.jpg`, `./_photos/<slug>-2.jpg` for several. The file must exist or the build fails.
 - `order`: optional number. Lower numbers appear first in the shop. Default is 100.
 
-House style for any words you write on the site: say "Eggleston, Virginia" (add "near Blacksburg" where the location is introduced); say "fragrances", never "natural fragrances"; never claim "synthetic dyes" either way; no seasons ("this winter", "back in spring"); no emoji.
+The final check refuses to pass if the built site contains forbidden wording (`synthetic dyes`, `natural fragrances`, `back in spring`, `this winter`, and a few technical terms; the full list is in `scripts/check-dist.mjs`). House style for any words you write on the site: say "Eggleston, Virginia" (add "near Blacksburg" where the location is introduced); say "fragrances", never "natural fragrances"; never claim "synthetic dyes" either way; no seasons ("this winter", "back in spring"); no emoji.
 
 ## Recipes
 
@@ -71,9 +76,9 @@ House style for any words you write on the site: say "Eggleston, Virginia" (add 
    node scripts/import-photo.mjs "/path/to/photo.jpg" <slug>
    ```
 
-   Then LOOK at the imported picture (open the file in `src/content/soaps/_photos/`). Confirm the bar and the label in it are the soap Erin named. If the label names a different soap, or the bar is cut off, do not publish it: tell Erin what you see and ask for the right photo (or, if the bar is only badly framed, retry with `--center` and `--force`). Never put a photo of one soap on another soap's page.
+   Then LOOK at the imported picture (open the file in `src/content/soaps/_photos/`). Confirm the bar and the label in it are the soap Erin named. If the label names a different soap, or the bar is cut off, do not publish it: tell Erin what you see and ask for the right photo (or, if the bar is only badly framed, retry with `--center` and `--force`, for example `--center 0.5,0.5 --height 0.8 --force`). Never put a photo of one soap on another soap's page.
 
-   With several photos, add `--index 1`, `--index 2`, and so on to each. The tool refuses to overwrite an existing photo unless you add `--force`; only do that if Erin is replacing a photo. If the bar is small in a wide shot, frame it with `--center X,Y --height H` (X and Y are the bar's middle as fractions of the picture, H is how much of the picture height to keep), and check the result by opening the picture. A HEIC or other phone format will fail: ask Erin to send a JPEG or PNG.
+   With several photos, add `--index 1`, `--index 2`, and so on to each. The tool refuses to overwrite an existing photo unless you add `--force`; only do that if Erin is replacing a photo. If the bar is small in a wide shot, frame it with `--center X,Y --height H` (for example `--center 0.5,0.5 --height 0.8` means: the bar's middle is halfway across and halfway down the picture, and keep the middle 80% of its height; X and Y run from 0 to 1 and H from 0.1 to 1), and check the result by opening the picture. A HEIC or other phone format will fail: ask Erin to send a JPEG or PNG.
 3. Create `src/content/soaps/<slug>.md` in the format above, with `status: available`. Pick an `order` number that puts it where Erin wants (ask if unsure; otherwise use the next number after the highest in the folder). If Erin says she will send the description or ingredients later, use the placeholders `"Description to come."` and `"Ingredients to come."`, and tell her the soap is live showing those words.
 4. Run the checks (below), preview, and push.
 
@@ -85,6 +90,33 @@ Hiding is the default meaning of "remove": set `status: hidden`. The file and ph
 
 If one part is blocked (a missing photo, an unclear soap name), do the parts that are clear, check them and push them as their own commit, and tell Erin plainly which part is done and which is waiting and why. Do not leave a half-written soap in the files you push.
 
+### Rename a soap
+
+Change only `name`. Keep the file name, the slug and the photo paths exactly as they are, because the file name is the soap's web address and photo paths must match files. If Erin also wants the web address changed, say that old links and customers' carts for it will stop working, and ask before renaming the file (rename the photos and the `photos:` paths together, then run the checks).
+
+### Order of soaps
+
+`order` sets the sequence in the shop, lowest first. Space soaps in steps of 10 (10, 20, 30) so one can be slotted between two others without renumbering; renumber only if there is no gap. Soaps that are sold out always appear after the available ones, whatever their `order`.
+
+### Change a photo
+
+- A soap's photo: run `node scripts/import-photo.mjs "/path/to/new.jpg" <slug> --force` (add `--index N` for the Nth photo), then open the result and confirm it shows the right soap, as in "Add a soap".
+- A photo on a site page (the barn on the home and Story pages, the lineup, the box of bars): replace the file in `src/assets/photos/` keeping the exact same file name and kind (JPEG stays JPEG). Then update the `alt` text in `src/pages/index.astro` and `src/pages/story.astro` wherever that photo appears, to describe the new picture in one plain sentence. This is allowed even though `src/` is otherwise Jon's. Open the page in the preview and look at it.
+
+### Change the email address
+
+The address shown on the site is `email` in `src/data/site.json`; you may change that. But where order and special-order emails are delivered is set in the Worker, and the special-order form's error message has the address written into the Worker code. Those are off-limits. Change the shown address only if Erin also understands that the order emails will keep going to the old address until Jon changes the Worker; tell her this plainly and that this part needs Jon.
+
+### Pause all sales (vacation) and turn them back on
+
+Pausing: first write down exactly which soaps are for sale, then mark them all sold out.
+
+1. Create `src/data/paused.json` listing the slug of every soap whose `status` is `available`, for example `{ "pausedOn": "2026-12-01", "wasAvailable": ["candy-cane", "spearmint"] }`. Leave `hidden` and already `sold-out` soaps out of the list.
+2. Set `status: sold-out` on each of those soaps.
+3. Run the checks and push. Tell Erin: every soap now shows "Sold out for now", nobody can order, and nothing else changed. Special orders through the Contact page still work. Ask whether she wants to put a note on the site; if so, that is a text change for her to word.
+
+Turning sales back on: read `src/data/paused.json`, set `status: available` on exactly the soaps listed (and no others), delete `src/data/paused.json`, run the checks and push. If the file is missing, do not guess which soaps to restore; ask Erin which ones.
+
 ### Mark sold out, or back in stock
 
 Change `status` to `sold-out`, or back to `available`. Sold-out soaps stay visible with "Sold out for now" and cannot be added to a cart.
@@ -95,7 +127,7 @@ Change `price` to a number of dollars: "make it nine fifty" is `price: 9.5`. Cen
 
 ### Shipping boxes and prices
 
-Edit `src/data/shipping.json`. Each box has a `name`, `holdsBars` (how many bars fit) and `price` (dollars, shipping included, tax included). The file also has `"estimated": true`, meaning the prices are placeholders until Erin has weighed real boxes and checked real postage. When she gives you real numbers, update them and set `"estimated": false`. Keep boxes in order from smallest to largest. Do not add a box that holds fewer bars than a smaller one.
+Edit `src/data/shipping.json`. Each box has a `name`, `holdsBars` (how many bars fit) and `price` (dollars, shipping included, tax included). The file also has `"estimated": true`, meaning the prices are placeholders until Erin has weighed real boxes and checked real postage. When she gives you real numbers, update them and set `"estimated": false`. Keep boxes in order from smallest to largest. Each box must hold a whole number of bars, at least 1, and cost more than 0 dollars; the tests fail if not. A bigger box should hold more bars than a smaller one.
 
 ### Stockists, the Story page, and pickup wording
 
@@ -141,10 +173,19 @@ npm test && npm run build && npm run check
 ## Never touch
 
 - Anything inside `worker/` (the order system), `wrangler` configuration, or any key, token or secret. Never ask Erin to paste a Stripe key, Cloudflare token or password into the chat, and never write one into a file. This repository is public.
-- `.github/workflows/`, the `CNAME` file, `shared/`, or the checkout code in `src/`. If a request seems to need a change there, explain that it needs Jon and stop.
+- `.github/workflows/`, the `public/CNAME` file, `shared/`, or the checkout code in `src/` (the soap files, the `src/data/` files, the Story and Stockist text, and the photo files described above are the exceptions: those are yours to edit). If a request seems to need a change there, explain that it needs Jon and stop.
 - Do not add new pages, features, tracking, or outside services unless Jon is involved.
-- Do not delete the `docs/` folder or rewrite history (no force pushes).
+- Do not rewrite history: no force pushes, no `git reset --hard`, no amending a commit that was already pushed.
+
+## Undo a recent change
+
+When Erin says "undo that" or "put it back how it was":
+
+1. Run `git log --oneline -10` and describe the recent changes to her in plain words ("yesterday you hid Spearmint; this morning the price of Candy Cane went from 8 to 9"). Confirm which one she means.
+2. Undo it with `git revert --no-edit <sha>` (always with `--no-edit`; without it an editor opens and you get stuck). Undoing a soap addition also removes its photo, which is expected; say so.
+3. Undoing Erin's own earlier edits (soaps, prices, shipping, stockists, Story, photos) is fine. If the change to undo touches anything outside the areas this guide covers, stop and ask Jon.
+4. Run `npm test && npm run build && npm run check`, then push as described above. If the revert reports a conflict, run `git revert --abort` and ask Jon.
 
 ## If something looks wrong on the live site
 
-Describe what Erin sees, check whether your last change caused it, and if it did, undo that one change with `git revert <commit>`, run the three checks, and push. If it was not your change, do not guess; tell Erin and ask Jon.
+Describe what Erin sees, check whether your last change caused it, and if it did, undo that one change as described in "Undo a recent change", run the three checks, and push. If it was not your change, do not guess; tell Erin and ask Jon.
