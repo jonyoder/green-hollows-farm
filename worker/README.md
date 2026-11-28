@@ -30,12 +30,17 @@ Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`) live i
 - Worker: https://ghf-checkout-staging.jonyoder.workers.dev (`npx wrangler deploy --env staging`; no custom domain).
 - Stripe sandbox webhook: `<worker>/stripe-webhook`, `checkout.session.completed`.
 
-## Verified (sandbox), 2026-11-28 (partial)
+## Verified (sandbox), 2026-11-28
 
-Done:
-- Stripe sandbox Tax is active: Eggleston, VA head office and an active Virginia registration.
-- Worker deployed to staging; `STRIPE_WEBHOOK_SECRET` set; CORS preflight allows the staging site origin; `/checkout` rejects an unknown slug with 400.
+Driven through https://ghf-staging.pages.dev in headless Chrome with card 4242 4242 4242 4242 against the Stripe sandbox. Prices are tax-inclusive: Stripe carves tax out of the total, so the total never changes.
 
-Not yet done (blocked):
-- Test purchases (2 bars shipped, 7 bars shipped, pickup): need `STRIPE_SECRET_KEY` on the staging Worker. The Stripe CLI profile `green-hollows` holds no extractable key, so a sandbox secret key from the dashboard is needed.
-- Order and special-order emails: sending fails (`special-order email failed`) because `erin@greenhollowsfarm.com` is not a verified Email Routing destination on the account.
+| Purchase | Drawer total | Stripe total | Tax (carved out) | Shipping |
+| --- | --- | --- | --- | --- |
+| 2 bars, ship to Blacksburg VA | $22.00 | $22.00 | $0.81 | $6.00 |
+| 7 bars (6 + 1), ship to Blacksburg VA | $71.00 | $71.00 | $2.82 | $15.00 (medium + small) |
+| 2 bars, pickup | $16.00 | $16.00 | $0.81 | Free; no address asked |
+
+- All three sessions completed and paid; Stripe tax is computed at the Virginia rate (about 5.3%).
+- Webhook: `checkout.session.completed` delivers with a 200 and no error logged by the Worker (replayed once under `wrangler tail`). The order email goes to the `ORDER_EMAIL_TO` secret, a verified Email Routing destination. Arrival in the inbox was not checked from here; Erin or Jon should confirm the three order emails and the special-order email arrived.
+- Special-order form on the staging site: 200, "Thanks. Erin will email you within a few days." Turnstile is unset on staging.
+- Stripe asks for a phone number at checkout (Worker setting), and Link may offer saved details for a repeat email.
