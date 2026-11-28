@@ -41,11 +41,6 @@ const cells = [
         {photos.slice(1).map((photo, i) => (
           <Image src={photo} alt={`${name} soap, view ${i + 2}`} width={800} height={800} class="product__extra" />
         ))}
-        {photos.length === 1 && (
-          <Placeholder label="Placeholder: cut-face photo">
-            <div class="product__cut"><span class="ghf-caption ghf-muted">1:1 cut face</span></div>
-          </Placeholder>
-        )}
       </div>
 
       <div class="product__info">
@@ -89,7 +84,6 @@ const cells = [
   .product__photos { position: sticky; top: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); }
   .product__hero { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--cream-deep); }
   .product__extra { width: 100%; aspect-ratio: 1; object-fit: cover; background: var(--cream-deep); }
-  .product__cut { width: 100%; aspect-ratio: 1; background: var(--cream-deep); display: flex; align-items: center; justify-content: center; }
   .product__info { display: flex; flex-direction: column; gap: 20px; }
   .product__info h1 { margin-top: -8px; }
   .product__price { font-size: 24px; }
