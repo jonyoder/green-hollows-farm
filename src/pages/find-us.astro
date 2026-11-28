@@ -1,57 +1,45 @@
 ---
 import Base from '../layouts/Base.astro';
+import site from '../data/site.json';
 ---
 
-<Base title="Find Us" description="Where to find Green Hollows Farm soap in person — Sweet Providence Christmas tree farm, Burg Box, and local events.">
-  <article class="container section find-us">
-    <p class="eyebrow">Find us</p>
-    <h1>In person</h1>
-    <p class="tagline">Most of our soap ships from here, but a few places carry it in person.</p>
+<Base title="Find Us" description="Where to find Green Hollows Farm soap in person: Sweet Providence in Floyd, Virginia, and Burg Box.">
+  <section class="ghf-container find">
+    <div class="find__head">
+      <h1 class="ghf-display-lg">Find us</h1>
+      <p class="ghf-muted">Most of our soap ships from {site.location}, but a few places carry it in person.</p>
+    </div>
 
-    <div class="locations">
-      <section class="location">
-        <p class="eyebrow">November &ndash; December</p>
-        <h2>Sweet Providence</h2>
-        <p>Stop in for a Christmas tree and pick up a few holiday-batch soaps. Sweet Providence is open November and December only, in the Roanoke area.</p>
-        <p><a href="http://www.roanokechristmastrees.com" rel="noopener" target="_blank">roanokechristmastrees.com &rarr;</a></p>
+    <div class="find__list">
+      <section class="find__item">
+        <h2 class="ghf-display-sm">Sweet Providence</h2>
+        <p class="ghf-muted">Floyd, VA</p>
+        <p>Stop in for a Christmas tree and pick up a few bars. Sweet Providence is open in November and December.</p>
+        <p><a href="https://www.roanokechristmastrees.com" rel="noopener" target="_blank">roanokechristmastrees.com</a></p>
       </section>
 
-      <section class="location">
-        <p class="eyebrow">Year-round</p>
-        <h2>Burg Box</h2>
-        <p>Curated gift boxes celebrating the Virginia Tech / Blacksburg community. Our soap is a regular feature in many of their seasonal boxes.</p>
-        <p><a href="https://www.theburgbox.com" rel="noopener" target="_blank">theburgbox.com &rarr;</a></p>
+      <section class="find__item">
+        <h2 class="ghf-display-sm">Burg Box</h2>
+        <p class="ghf-muted">Year-round</p>
+        <p>Curated gift boxes celebrating the Virginia Tech and Blacksburg community. Our soap is a regular feature.</p>
+        <p><a href="https://www.theburgbox.com" rel="noopener" target="_blank">theburgbox.com</a></p>
       </section>
 
-      <section class="location wholesale">
-        <p class="eyebrow">For shops &amp; gift makers</p>
-        <h2>Carry our soap</h2>
-        <p>If you run a curated gift box, a boutique, a B&amp;B, or a local shop and want to stock our soap, get in touch. We do small wholesale orders.</p>
-        <p><a href="/contact">Reach out &rarr;</a></p>
+      <section class="find__item find__wholesale">
+        <h2 class="ghf-display-sm">Carry our soap</h2>
+        <p>If you run a gift box, a boutique, a B&amp;B, or a local shop and want to stock our soap, get in touch. We do small wholesale orders.</p>
+        <p><a class="ghf-btn ghf-btn--secondary" href="/contact">Get in touch</a></p>
       </section>
     </div>
-  </article>
+  </section>
 </Base>
 
 <style>
-  .find-us { max-width: 900px; }
-  .locations {
-    display: grid;
-    gap: 2rem;
-    margin-top: 3rem;
-  }
-  .location {
-    padding: 2rem;
-    background: var(--color-ivory);
-    border: 1px solid var(--color-tan);
-    border-radius: 8px;
-  }
-  .location h2 {
-    margin-block: 0.25rem 1rem;
-  }
-  .location p { margin-bottom: 0.75rem; }
-  .location.wholesale {
-    background: rgba(212, 184, 150, 0.18);
-    border-style: dashed;
-  }
+  .find { padding-block: var(--space-8) var(--space-9); max-width: 900px; }
+  .find__head { display: flex; flex-direction: column; gap: var(--space-3); }
+  .find__list { margin-top: var(--space-7); display: flex; flex-direction: column; }
+  .find__item { display: flex; flex-direction: column; gap: var(--space-2); padding-block: var(--space-6); border-top: 1px solid var(--rule); }
+  .find__wholesale { background: var(--cream-deep); padding: var(--space-6); border-top: 0; margin-top: var(--space-5); }
+  .find__wholesale p:last-child { margin-top: var(--space-3); }
+  @media (max-width: 720px) { .find { padding-block: var(--space-6) var(--space-8); } .find__wholesale { padding: var(--space-5); } }
 </style>

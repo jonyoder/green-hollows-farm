@@ -35,21 +35,3 @@ a { color: var(--forest); text-decoration: underline; text-underline-offset: 3px
 a:hover { color: var(--forest-deep); }
 :focus-visible { outline: 2px solid var(--forest); outline-offset: 3px; }
 em { font-style: italic; }
-
-/* ===== LAYOUT (one container width on every page) ===== */
-.container { max-width: var(--container); margin: 0 auto; padding-inline: var(--space-7); }
-@media (max-width: 720px) { .container { padding-inline: var(--space-4); } }
-.section { padding-block: var(--space-7); }
-@media (min-width: 721px) { .section { padding-block: var(--space-8); } }
-
-/* ===== TRANSITIONAL: classes the pre-redesign pages still use; Tasks 4-7 replace them ===== */
-.eyebrow {
-  font-family: var(--font-ui); font-weight: 500; font-size: 12px; line-height: 1;
-  letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); margin-bottom: var(--space-4);
-}
-.tagline { font-style: italic; color: var(--ink-soft); max-width: 32ch; }
-:root {
-  --color-ivory: var(--cream-deep);
-  --color-tan: var(--rule);
-  --color-secondary: var(--ink-soft);
-}

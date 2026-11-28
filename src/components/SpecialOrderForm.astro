@@ -1,0 +1,98 @@
+---
+import site from '../data/site.json';
+const { workerUrl, turnstileSiteKey, email } = site;
+---
+
+<form class="so" data-special-order data-endpoint={`${workerUrl}/special-order`} data-email={email} novalidate>
+  <div class="so__field">
+    <label for="so-name">Name</label>
+    <input id="so-name" name="name" type="text" autocomplete="name" required />
+  </div>
+  <div class="so__field">
+    <label for="so-email">Email</label>
+    <input id="so-email" name="email" type="email" autocomplete="email" required />
+  </div>
+  <div class="so__field">
+    <label for="so-phone">Phone <span class="ghf-muted">(optional)</span></label>
+    <input id="so-phone" name="phone" type="tel" autocomplete="tel" />
+  </div>
+  <div class="so__field">
+    <label for="so-request">What would you like?</label>
+    <textarea id="so-request" name="request" rows="4" required></textarea>
+  </div>
+  <div class="so__field">
+    <label for="so-needed">Needed by <span class="ghf-muted">(optional)</span></label>
+    <input id="so-needed" name="neededBy" type="date" />
+  </div>
+  <div class="so__field">
+    <label for="so-notes">Anything else <span class="ghf-muted">(optional)</span></label>
+    <textarea id="so-notes" name="notes" rows="3"></textarea>
+  </div>
+
+  {turnstileSiteKey && (
+    <>
+      <div class="cf-turnstile" data-sitekey={turnstileSiteKey}></div>
+      <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    </>
+  )}
+
+  <p class="so__error" role="alert" hidden>
+    Something went wrong sending that. Please email <a href={`mailto:${email}`}>{email}</a> instead.
+  </p>
+  <p class="so__done" role="status" hidden>Thanks. Erin will email you within a few days.</p>
+
+  <div><button class="ghf-btn ghf-btn--primary" type="submit">Send request</button></div>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-special-order]');
+  if (form) {
+    const endpoint = form.dataset.endpoint!;
+    const errorEl = form.querySelector<HTMLElement>('.so__error')!;
+    const doneEl = form.querySelector<HTMLElement>('.so__done')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      errorEl.hidden = true;
+      if (!form.reportValidity()) return;
+      const data = new FormData(form);
+      const body: Record<string, string> = {};
+      for (const key of ['name', 'email', 'phone', 'request', 'neededBy', 'notes']) {
+        const v = String(data.get(key) ?? '').trim();
+        if (v) body[key] = v;
+      }
+      body.turnstileToken = String(data.get('cf-turnstile-response') ?? '');
+      button.disabled = true;
+      try {
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+        });
+        // 400, 403, 413, 415, 500 and anything else non-200 all get the email fallback.
+        if (res.status !== 200) throw new Error(String(res.status));
+        Array.from(form.children).forEach((el) => { (el as HTMLElement).hidden = true; });
+        doneEl.hidden = false;
+      } catch {
+        errorEl.hidden = false;
+        button.disabled = false;
+        (window as unknown as { turnstile?: { reset(): void } }).turnstile?.reset();
+      }
+    });
+  }
+</script>
+
+<style>
+  .so { display: flex; flex-direction: column; gap: var(--space-4); max-width: 560px; }
+  .so__field { display: flex; flex-direction: column; gap: var(--space-2); }
+  .so label { font-family: var(--font-ui); font-weight: 500; font-size: 14px; letter-spacing: 0.02em; }
+  .so input, .so textarea {
+    font: inherit; font-size: 17px; color: var(--ink); background: var(--cream);
+    border: 1.5px solid var(--ink); border-radius: 0; padding: 12px 14px; width: 100%; min-height: 44px;
+  }
+  .so textarea { resize: vertical; }
+  .so__error { color: var(--cranberry); }
+  .so__done { font-family: var(--font-display); font-weight: 600; font-size: 22px; }
+  .so [hidden] { display: none; }
+</style>

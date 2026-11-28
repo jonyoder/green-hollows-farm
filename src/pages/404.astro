@@ -2,24 +2,15 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Page not found" description="That page doesn't exist — but our soap does.">
-  <section class="container section not-found">
-    <p class="eyebrow">404</p>
-    <h1>That page doesn't exist.</h1>
-    <p class="tagline">But our soap does. Have a look.</p>
-    <p class="cta"><a href="/shop">See what's in stock &rarr;</a></p>
+<Base title="Page not found" description="That page doesn't exist, but our soap does.">
+  <section class="ghf-container nf">
+    <h1 class="ghf-display-lg">That page doesn't exist.</h1>
+    <p class="ghf-muted">But our soap does. Have a look.</p>
+    <p><a class="ghf-btn ghf-btn--primary" href="/shop">Shop the soaps</a></p>
   </section>
 </Base>
 
 <style>
-  .not-found {
-    text-align: center;
-    padding-block: clamp(4rem, 12vw, 8rem);
-  }
-  .not-found .tagline { margin-inline: auto; }
-  .cta {
-    margin-top: 2rem;
-    font-family: var(--font-display);
-    font-size: 1.25rem;
-  }
+  .nf { padding-block: var(--space-9); display: flex; flex-direction: column; gap: var(--space-4); align-items: flex-start; }
+  @media (max-width: 720px) { .nf { padding-block: var(--space-8); } }
 </style>
