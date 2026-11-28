@@ -20,3 +20,19 @@ Plain variables (`SITE_ORIGIN`, `PICKUP_POSTAL_CODE`, `ORDER_EMAIL_FROM`, `ORDER
 - Tests (from the repo root): `npx vitest run worker`
 - Bundle check: `cd worker && npx wrangler deploy --dry-run`
 - Deploy: `cd worker && npx wrangler deploy`
+
+## Staging
+
+- Site: https://ghf-staging.pages.dev (Pages project `ghf-staging`, branch `staging`; built with `workerUrl` pointed at the staging Worker, not committed).
+- Worker: https://ghf-checkout-staging.jonyoder.workers.dev (`npx wrangler deploy --env staging`; no custom domain).
+- Stripe sandbox webhook: `<worker>/stripe-webhook`, `checkout.session.completed`.
+
+## Verified (sandbox), 2026-11-28 (partial)
+
+Done:
+- Stripe sandbox Tax is active: Eggleston, VA head office and an active Virginia registration.
+- Worker deployed to staging; `STRIPE_WEBHOOK_SECRET` set; CORS preflight allows the staging site origin; `/checkout` rejects an unknown slug with 400.
+
+Not yet done (blocked):
+- Test purchases (2 bars shipped, 7 bars shipped, pickup): need `STRIPE_SECRET_KEY` on the staging Worker. The Stripe CLI profile `green-hollows` holds no extractable key, so a sandbox secret key from the dashboard is needed.
+- Order and special-order emails: sending fails (`special-order email failed`) because `erin@greenhollowsfarm.com` is not a verified Email Routing destination on the account.
