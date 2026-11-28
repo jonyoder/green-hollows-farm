@@ -136,6 +136,7 @@ describe('POST /checkout when the catalog is unreachable', () => {
     const res = await worker.fetch(
       new Request('https://checkout.greenhollowsfarm.com/checkout', {
         method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ items: [{ slug: 'lavender', qty: 1 }], fulfillment: 'ship' }),
       }),
       { SITE_ORIGIN: 'https://greenhollowsfarm.com' } as never,
@@ -143,5 +144,40 @@ describe('POST /checkout when the catalog is unreachable', () => {
     expect(res.status).toBe(503);
     expect(await res.json()).toEqual({ error: 'catalog unavailable' });
     expect(res.headers.get('Access-Control-Allow-Origin')).toBe('https://greenhollowsfarm.com');
+  });
+});
+
+describe('shipping fails closed', () => {
+  const ship = (b: Box[]) =>
+    buildSessionParams({ items: [{ slug: 'lavender', qty: 1 }], fulfillment: 'ship' }, { soaps, boxes: b }, cfg);
+  it('no boxes -> 503', () => {
+    expect(ship([])).toEqual({ ok: false, status: 503, error: 'shipping unavailable' });
+  });
+  it('zero-price boxes -> 503', () => {
+    expect(ship([{ name: 's', holdsBars: 3, priceCents: 0 }])).toMatchObject({ ok: false, status: 503 });
+  });
+  it('unusable boxes -> 503', () => {
+    expect(ship([{ name: 's', holdsBars: 0, priceCents: 600 }])).toMatchObject({ ok: false, status: 503 });
+  });
+  it('pickup does not need boxes', () => {
+    expect(buildSessionParams({ items: [{ slug: 'lavender', qty: 1 }], fulfillment: 'pickup' }, { soaps, boxes: [] }, cfg).ok).toBe(true);
+  });
+});
+
+describe('fetchCatalog resilience', () => {
+  afterEach(() => vi.unstubAllGlobals());
+  it('survives a cache.put failure', async () => {
+    vi.stubGlobal('caches', { default: { match: async () => undefined, put: async () => { throw new Error('quota'); } } });
+    vi.stubGlobal('fetch', vi.fn(async (u: string) =>
+      u.endsWith('/catalog.json') ? Response.json({ soaps }) : Response.json({ boxes: [] })));
+    await expect(fetchCatalog('https://greenhollowsfarm.com')).resolves.toMatchObject({ boxes: [] });
+  });
+  it('passes an abort signal to fetch', async () => {
+    vi.stubGlobal('caches', { default: { match: async () => undefined, put: async () => {} } });
+    const f = vi.fn(async (u: string) =>
+      u.endsWith('/catalog.json') ? Response.json({ soaps }) : Response.json({ boxes: [] }));
+    vi.stubGlobal('fetch', f);
+    await fetchCatalog('https://greenhollowsfarm.com');
+    expect((f.mock.calls[0] as unknown[])[1]).toMatchObject({ signal: expect.anything() });
   });
 });

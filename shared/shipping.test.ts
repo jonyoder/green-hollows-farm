@@ -36,3 +36,18 @@ describe('packBoxes', () => {
     expect(packBoxes(2, odd)).toEqual({ boxes: [{ name: 'medium', count: 1 }], totalCents: 900 });
   });
 });
+
+describe('packBoxes with bad boxes', () => {
+  it('ignores boxes that hold fewer than one bar or have bad prices', () => {
+    const bad: Box[] = [
+      { name: 'zero', holdsBars: 0, priceCents: 100 },
+      { name: 'neg', holdsBars: 3, priceCents: -5 },
+      { name: 'nan', holdsBars: 3, priceCents: NaN },
+      { name: 'ok', holdsBars: 3, priceCents: 600 },
+    ];
+    expect(packBoxes(2, bad)).toEqual({ boxes: [{ name: 'ok', count: 1 }], totalCents: 600 });
+  });
+  it('returns empty packing when no usable box exists', () => {
+    expect(packBoxes(2, [{ name: 'zero', holdsBars: 0, priceCents: 100 }])).toEqual({ boxes: [], totalCents: 0 });
+  });
+});

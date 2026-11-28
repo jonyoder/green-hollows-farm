@@ -9,14 +9,18 @@ async function getJson(url: string): Promise<any> {
   const key = new Request(url);
   const hit = await cache?.match(key);
   if (hit) return hit.json();
-  const res = await fetch(url);
+  const res = await fetch(url, { signal: AbortSignal.timeout(5000) });
   if (!res.ok) throw new Error(`${url} returned ${res.status}`);
   const body = await res.text();
   const json = JSON.parse(body);
-  await cache?.put(
-    key,
-    new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=60' } }),
-  );
+  try {
+    await cache?.put(
+      key,
+      new Response(body, { headers: { 'Content-Type': 'application/json', 'Cache-Control': 'max-age=60' } }),
+    );
+  } catch {
+    // A cache write failure must not fail the request.
+  }
   return json;
 }
 

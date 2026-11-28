@@ -17,7 +17,7 @@ export type Env = {
 type Cfg = { origin: string; maxPerScent: number; pickupLabel: string; pickupCustomerId?: string };
 type Result =
   | { ok: true; params: Stripe.Checkout.SessionCreateParams }
-  | { ok: false; status: 400; error: string };
+  | { ok: false; status: 400 | 503; error: string };
 
 const fail = (error: string): Result => ({ ok: false, status: 400, error });
 
@@ -67,13 +67,17 @@ export function buildSessionParams(
   };
 
   if (req.fulfillment === 'ship') {
+    const packing = packBoxes(bars, data.boxes);
+    if (packing.boxes.length === 0 || !Number.isFinite(packing.totalCents) || packing.totalCents <= 0) {
+      return { ok: false, status: 503, error: 'shipping unavailable' };
+    }
     params.shipping_address_collection = { allowed_countries: ['US'] };
     params.shipping_options = [
       {
         shipping_rate_data: {
           type: 'fixed_amount',
           display_name: `Shipping (${bars} bars)`,
-          fixed_amount: { amount: packBoxes(bars, data.boxes).totalCents, currency: 'usd' },
+          fixed_amount: { amount: packing.totalCents, currency: 'usd' },
           tax_behavior: 'inclusive',
         },
       },
