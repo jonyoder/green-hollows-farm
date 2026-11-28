@@ -37,7 +37,7 @@ const cells = [
   <article>
     <section class="product ghf-container">
       <div class="product__photos">
-        <Image src={photos[0]} alt={`${name} soap`} width={800} height={1000} class="product__hero" />
+        <Image src={photos[0]} alt={`${name} soap`} width={800} height={1000} class="product__hero" loading="eager" fetchpriority="high" />
         {photos.slice(1).map((photo, i) => (
           <Image src={photo} alt={`${name} soap, view ${i + 2}`} width={800} height={800} class="product__extra" />
         ))}

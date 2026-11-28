@@ -13,7 +13,6 @@
 .ghf-caption { font-size: 14px; line-height: 1.5; font-style: italic; }
 .ghf-ui { font-family: var(--font-ui); font-weight: 500; font-size: 14px; line-height: 1; letter-spacing: 0.02em; }
 .ghf-eyebrow { font-family: var(--font-ui); font-weight: 500; font-size: 12px; line-height: 1; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); display: inline-flex; align-items: center; gap: var(--space-2); }
-.ghf-eyebrow .ghf-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--cranberry); display: inline-block; }
 .ghf-muted { color: var(--ink-soft); }
 
 /* layout */
@@ -46,7 +45,6 @@
 .ghf-placeholder--inline { color: var(--cranberry); }
 
 /* season dot / marker disc */
-.ghf-dot { width: 8px; height: 8px; border-radius: var(--radius-pill); background: var(--cranberry); display: inline-block; }
 
 
 /* header and footer chrome (from bundle.css) */
@@ -95,6 +93,8 @@
 .ghf-card__scent { font-size: 15px; line-height: 1.5; color: var(--ink-soft); }
 .ghf-band .ghf-card__scent { color: var(--ink); }
 .ghf-card__row { display: flex; align-items: baseline; gap: var(--space-2); margin-top: var(--space-1); min-height: 24px; }
+.ghf-card__row .ghf-btn--text { position: relative; }
+.ghf-card__row .ghf-btn--text::after { content: ""; position: absolute; left: -8px; right: -8px; top: 50%; height: 44px; transform: translateY(-50%); }
 .ghf-card__row .ghf-sep { color: var(--ink-soft); }
 .ghf-band .ghf-card__row .ghf-sep { color: var(--ink); }
 .ghf-card--soldout .ghf-card__photo { filter: grayscale(0.4); opacity: 0.8; }
