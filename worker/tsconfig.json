@@ -1,0 +1,15 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ES2022",
+    "moduleResolution": "bundler",
+    "lib": ["ES2022"],
+    "types": ["@cloudflare/workers-types"],
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "resolveJsonModule": true
+  },
+  "include": ["src/**/*.ts", "../shared/**/*.ts", "../src/lib/**/*.ts", "../src/data/*.json"],
+  "exclude": ["src/**/*.test.ts", "../shared/**/*.test.ts", "../src/lib/**/*.test.ts"]
+}
