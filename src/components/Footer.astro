@@ -8,12 +8,12 @@ const year = new Date().getFullYear();
     <div class="ghf-footer__grid">
       <Logo variant="full" size={160} tone="cream" label="Green Hollows Farm seal" />
       <div>
-        <h4>Green Hollows Farm</h4>
+        <p class="ghf-footer__title">Green Hollows Farm</p>
         <p>Soap made by hand, in small batches, in Eggleston, Virginia.</p>
         <p><a href="mailto:erin@greenhollowsfarm.com">erin@greenhollowsfarm.com</a></p>
       </div>
       <div>
-        <h4>Site</h4>
+        <p class="ghf-footer__title">Site</p>
         <ul>
           <li><a href="/shop">Shop</a></li>
           <li><a href="/story">Story</a></li>
@@ -32,6 +32,7 @@ const year = new Date().getFullYear();
 <style>
   .ghf-footer { margin-top: auto; }
   .ghf-footer :global(p) { margin-bottom: var(--space-2); }
+  .ghf-footer__title { font-family: var(--font-display); font-weight: 600; font-size: 18px; margin-bottom: var(--space-3) !important; color: var(--cream); }
   @media (max-width: 720px) {
     .ghf-footer__grid { grid-template-columns: 1fr; gap: var(--space-6); padding: var(--space-7) 0; }
     .ghf-footer :global(.logo), .ghf-footer :global(.logo svg) { width: 128px !important; height: 128px !important; }

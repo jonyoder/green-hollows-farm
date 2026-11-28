@@ -3,11 +3,12 @@ import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const dist = new URL('../dist/', import.meta.url).pathname;
+// Font and stroke terms are scanned in html, css, js and svg; copy terms in html only.
+const assetBanned = ['fonts.googleapis.com', 'fonts.gstatic.com', 'non-scaling-stroke'];
 const banned = [
   'synthetic dyes',
   'natural fragrances',
-  'fonts.googleapis.com',
-  'non-scaling-stroke',
+  ...assetBanned,
   'back in spring',
   'this winter',
   'test_TBD',
@@ -27,7 +28,18 @@ if (!existsSync(dist)) {
 }
 const rel = (f) => f.slice(dist.length);
 
-for (const file of walk(dist).filter((f) => f.endsWith('.html'))) {
+const all = walk(dist);
+const pages = all.filter((f) => f.endsWith('.html'));
+if (pages.length < 5) failures.push(`only ${pages.length} html page(s) in dist (expected at least 5)`);
+
+for (const file of all.filter((f) => /\.(css|js|svg)$/.test(f))) {
+  const lower = readFileSync(file, 'utf8').toLowerCase();
+  for (const term of assetBanned) {
+    if (lower.includes(term)) failures.push(`${rel(file)}: contains "${term}"`);
+  }
+}
+
+for (const file of pages) {
   const html = readFileSync(file, 'utf8');
   const lower = html.toLowerCase();
   for (const term of banned) {
