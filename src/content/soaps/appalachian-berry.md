@@ -1,7 +1,7 @@
 ---
 name: Appalachian Berry
 price: 8
-status: available
+status: hidden
 scentNotes: []
 ingredients: "Ingredients to come."
 description: "Description to come."

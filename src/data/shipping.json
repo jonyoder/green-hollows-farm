@@ -1,7 +1,7 @@
 {
-  "estimated": true,
+  "estimated": false,
   "boxes": [
-    { "name": "small", "holdsBars": 3, "price": 6 },
-    { "name": "medium", "holdsBars": 6, "price": 9 }
+    { "name": "small", "holdsBars": 10, "price": 10 },
+    { "name": "medium", "holdsBars": 30, "price": 13 }
   ]
 }
