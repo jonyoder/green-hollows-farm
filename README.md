@@ -64,6 +64,14 @@ Five SVGs in `public/logo/`, one per background context:
 
 The `Logo` component takes `variant` as a prop. To produce a new background variant: start from `assets/logo-source-vectorizer-ai.svg`, replace `stroke="#808080"` and `fill="#000000"` with the foreground color, and `fill="#ffffff"` with the new background color.
 
+## Maintainer notes
+
+Private planning notes (specs, design files, launch logs) live in a separate private repo. If you have access, clone it into `docs/superpowers/`, which this repo ignores:
+
+```
+git clone https://github.com/jonyoder/green-hollows-farm-notes docs/superpowers
+```
+
 ## License
 
 All content and design © Green Hollows Farm. The site code is private to this household.
