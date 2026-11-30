@@ -27,7 +27,8 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 
-# Environment
-.env
-.env.local
-.env.*.local
+# Environment and local secrets
+.env*
+!.env.example
+.dev.vars*
+.wrangler/
